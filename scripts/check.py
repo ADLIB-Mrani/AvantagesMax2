@@ -27,6 +27,11 @@ for group in [data["products"], feed["products"]]:
     unique(group)
     for p in group:
         date.fromisoformat(p["seen"])
+        if p.get("validUntil"):
+            date.fromisoformat(p["validUntil"])
+        for item in p.get("checks", []):
+            valid_url(item["url"])
+            assert item["label"]
         assert p["note"] and p["name"] and p["category"] and p["condition"]
         assert 0 < p["fr"] <= 400 and p["ma"] > 0 and p["shipping"] >= 0
         assert p["state"] in {"Ancien", "À étudier", "Rupture", "Variante", "Écarté"}
