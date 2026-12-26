@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta name="theme-color" content="#153a33">
+<title>AvantageMax · France et Maroc</title><link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script></head>
+<body><header><div class="wrap top"><a class="brand" href="#produits"><i aria-hidden="true">↗</i>AvantageMax</a><nav aria-label="Rubriques"><a href="#produits">Produits</a><a href="#tendances">Tendances</a><a href="#avantages">Avantages étudiants</a></nav></div></header>
+<main class="wrap"><div id="loading" role="status">Chargement du catalogue…</div>
+<section id="produits" hidden>
+<div class="intro"><div><div class="eyebrow">France &nbsp; → &nbsp; Maroc</div><h1>Comparateur de revente</h1><p id="date"></p></div><button id="export" class="secondary">↓ &nbsp;Exporter en CSV</button></div>
+<div class="metrics" id="metrics"></div>
+<div class="alert" id="alert"></div>
+<details class="params" open><summary>Hypothèses de calcul</summary>
+<div class="fields">
+<label>Budget par produit (€)<input type="number" id="budget" value="400" min="0" max="400" step="1"></label>
+<label>Marge visée (€)<input type="number" id="goal" value="30" min="0" step="1"></label>
+<label>Change (DH pour 1 €)<input type="number" id="rate" value="11.08" min="0.01" step="0.01"></label>
+<label>Décote de revente (%)<input type="number" id="cut" value="15" min="0" max="100" step="1"></label>
+<label>Autres frais (€)<input type="number" id="fees" value="10" min="0" step="1"></label>
+<label>Réserve import (€)<input type="number" id="tax" value="20" min="0" step="1"></label>
+</div><div class="under"><small>La réserve est une hypothèse. Remplace-la par les coûts réels, droits et taxes compris. <a id="exchange" target="_blank" rel="noopener noreferrer">Cours indicatif ↗</a></small><button class="text" id="reset">Réinitialiser</button></div></details>
+<div class="filters"><label>Recherche<input type="search" id="q" placeholder="Modèle ou marque"></label>
+<label>Catégorie<select id="cat"><option value="">Toutes</option></select></label>
+<label>Sélection<select id="filter"><option value="all">Tous les produits</option><option value="watch">À étudier</option><option value="goal">Marge cible atteinte</option><option value="resale">Estimation en France</option><option value="used">Seconde main</option><option value="flag">Risques signalés</option></select></label>
+<label>Trier par<select id="sort"><option value="ready">À étudier en premier</option><option value="margin">Marge décroissante</option><option value="buy">Achat croissant</option><option value="name">Nom du produit</option><option value="recent">Plus récents</option></select></label></div>
+<div class="under"><b id="found" aria-live="polite"></b><small>Ouvre une fiche pour consulter les sources et tester un prix.</small></div>
+<div class="tablebox"><table><thead><tr><th>Produit</th><th>Achat FR</th><th>Prix MA</th><th>Marge simulée</th><th>Achat cible max.</th><th>Vérification</th><th aria-label="Détails"></th></tr></thead><tbody id="rows"></tbody></table><p id="empty" hidden>Aucune référence ne répond à ces filtres.</p></div>
+<details class="params bottom"><summary>Comment lire les chiffres</summary><p>Le prix d’achat inclut les frais de livraison français identifiés. Si le port manque, le calcul peut surestimer la marge. Le prix marocain est un prix affiché en boutique. Une vente entre particuliers peut se conclure bien en dessous.</p><p>La marge simulée correspond au prix marocain converti après décote, moins le coût d’achat, les autres frais et la réserve d’importation. Le prix d’achat cible inclut le port français. Il est arrondi au centime inférieur et limité au budget. Impôts, cotisations, commissions, retours et transport doivent être chiffrés selon ta situation.</p><p>Les avis et les photos de catalogue ne prouvent ni l’authenticité d’un article ni la fiabilité d’un vendeur. Les annonces anciennes, les différences de modèle et les ruptures sortent des pistes à étudier. Les indications d’âge concernent l’indexation des sources lors du relevé.</p><p><a href="https://www.douane.gov.ma/" target="_blank" rel="noopener">Douane marocaine ↗</a> · <a href="https://www.douane.gouv.fr/" target="_blank" rel="noopener">Douane française ↗</a></p></details>
+</section>
+<section id="tendances" hidden><div class="intro"><div><div class="eyebrow">Maroc</div><h1>Intérêt de recherche</h1><p id="period"></p></div><a id="trendslink" class="secondary" target="_blank" rel="noopener">Google Trends ↗</a></div>
+<div class="panel"><h2>Indice moyen par recherche</h2><p>Les cinq termes sont comparés ensemble sur une échelle relative de 0 à 100. Les moyennes incluent les jours à zéro.</p><div id="bars"></div></div><div class="params"><h2>Ce que ces données permettent de conclure</h2><p>Un terme générique comme « SSD » couvre de nombreux modèles. Un indice faible peut venir du faible volume de données ou du choix des mots. Les recherches ne donnent ni le nombre de ventes ni le délai pour trouver un acheteur.</p></div></section>
+<section id="avantages" hidden><div class="intro"><div><div class="eyebrow">Études et vie quotidienne</div><h1>Avantages étudiants</h1><p id="ainfo"></p></div><button id="aexport" class="secondary">↓ &nbsp;Exporter en CSV</button></div><div class="alert">Les offres du catalogue initial sont archivées. Vérifie le tarif, les critères d’éligibilité et les droits d’usage sur le site officiel.</div>
+<div class="filters"><label>Recherche<input id="aq" type="search" placeholder="Formation, logiciel, transport…"></label><label>Catégorie<select id="acat"><option value="">Toutes</option></select></label><label>Coût<select id="cost"><option value="">Tous les tarifs</option><option value="free">Gratuit</option><option value="paid">Payant</option></select></label></div><b id="acount"></b><div class="offers" id="offers"></div></section>
+<footer>AvantageMax · Prix indicatifs, sans achat automatique. <a href="https://github.com/ADLIB-Mrani/AvantagesMax2" rel="noopener" target="_blank">Code et données ↗</a></footer>
+</main><dialog id="detail"><div class="dialogtop"><b>Fiche produit</b><button id="close" class="secondary" aria-label="Fermer">Fermer ×</button></div><div id="detailbody"></div></dialog></body></html>

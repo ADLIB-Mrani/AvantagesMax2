@@ -1,0 +1,48 @@
+"""Contrôles de cohérence des données du site. Python 3, aucune dépendance."""
+import json
+from datetime import date
+from pathlib import Path
+from urllib.parse import urlparse
+
+ROOT = Path(__file__).resolve().parents[1] / "public"
+def read(name):
+    return json.loads((ROOT / name).read_text(encoding="utf-8"))
+
+def valid_url(value):
+    parsed = urlparse(value)
+    assert parsed.scheme == "https" and parsed.hostname and not parsed.username and not parsed.password
+    assert not any(key in parsed.query.lower() for key in ["token=", "api_key=", "access_key="])
+
+def unique(items):
+    assert len(items) == len({row["id"] for row in items})
+
+data, offers, feed = read("market.json"), read("avantages.json"), read("veille.json")
+valid_url(data["rateUrl"])
+valid_url(data["trends"]["url"])
+if feed.get("checked"): date.fromisoformat(feed["checked"])
+if feed.get("rate"):
+    assert feed["rate"] > 0
+    valid_url(feed["rateUrl"])
+for group in [data["products"], feed["products"]]:
+    unique(group)
+    for p in group:
+        date.fromisoformat(p["seen"])
+        assert p["note"] and p["name"] and p["category"] and p["condition"]
+        assert 0 < p["fr"] <= 400 and p["ma"] > 0 and p["shipping"] >= 0
+        assert p["state"] in {"Ancien", "À étudier", "Rupture", "Variante", "Écarté"}
+        for k in ["frSource", "maSource"]:
+            s = p[k]
+            valid_url(s["url"])
+            assert s["host"] == urlparse(s["url"]).hostname.removeprefix("www.")
+            assert s["stock"]
+        if p.get("resale"):
+            valid_url(p["resale"]["url"])
+            assert p["resale"]["value"] > 0
+for group in [offers, feed["avantages"]]:
+    unique(group)
+    for item in group:
+        date.fromisoformat(item["date_controle"])
+        valid_url(item["source"])
+        assert item["prix"] and item["nom"] and item["categorie"]
+print("Données valides", len(data["products"]), "produits initiaux et", len(offers), "offres initiales.")
+

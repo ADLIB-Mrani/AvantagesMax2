@@ -16,3 +16,16 @@ Le site statique se trouve dans `public/`. Pour une utilisation locale, lancer `
 ## Données
 
 Le site lit `public/market.json`, `public/avantages.json` et les observations de contrôle. Les données sources et les résultats des contrôles restent séparés pour conserver la traçabilité. Ne jamais déposer de clés, factures personnelles ou justificatifs dans ce dépôt public.
+
+## Mise à jour
+
+La veille quotidienne peut publier les fiches nouvelles ou contrôlées dans `public/veille.json` via le connecteur GitHub. Le site fusionne ce fichier avec les deux catalogues initiaux en conservant une fiche par identifiant. Le champ `checked` date la recherche globale, `seen` date la vérification d’une référence. Une piste à étudier passe dans les anciennes après 14 jours sans nouveau relevé. Une offre déjà signalée garde son avertissement. La publication sur Render est automatique à chaque mise à jour de la branche principale.
+
+- Conserver les entrées précédentes. Reprendre les champs de `market.json` pour chaque produit et de `avantages.json` pour les avantages. La propriété `resale` vaut null ou contient une estimation en euros et son URL. Ne jamais présenter un tarif de boutique comme une reprise.
+- Marquer les entrées avec les valeurs « À étudier », « Ancien », « Rupture », « Variante » ou « Écarté ». Préférer une réserve explicite si une correspondance reste incertaine.
+- Pour chaque prix, enregistrer l’URL publique HTTPS sans données de suivi, le domaine, la fraîcheur de l’indexation et le statut du stock. Consigner les frais de port français identifiés dans `shipping`. Signaler les frais inconnus dans la note.
+- Le taux de change facultatif `rate` doit être accompagné de `rateUrl`. L'indice Google Trends du catalogue initial est un relevé historique.
+- Aucune mise à jour du fichier ne doit impliquer la publication de données personnelles, l’utilisation d’un service facturé ou de clés privées.
+
+Pour vérifier les données avant publication, lancer `python3 scripts/check.py` puis `node --check public/app.js`.
+
