@@ -6,7 +6,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 const read = file => fs.readFileSync(path.join(__dirname, '../public', file),'utf8');
 const src = read('app.js').split('function render(){')[0];
-const {calc, defaults, scenario, goalMet} = vm.runInNewContext(src + '\n({calc,defaults,scenario,goalMet})');
+const {calc, defaults, scenario, goalMet, qualifies, byMarket} = vm.runInNewContext(src + '\n({calc,defaults,scenario,goalMet,qualifies,byMarket})',{URL});
 const c = {...defaults, goal:30, cut:15, fees:10, tax:20, vat:0, rate:11.08, budget:400};
 const sample = {fr:160.32,shipping:0,ma:2919,seen:'2026-12-26',state:'À étudier'};
 const mic = calc(sample,c);
@@ -30,3 +30,46 @@ for (const p of db.products) {
   if (x.freeTarget>0) assert(goalMet(scenario(x.freeTarget,x.sale,c).noDuty,c));
 }
 console.log('Calculs vérifiés pour',db.products.length,'produits.');
+
+// Les calculs français sont indépendants des paramètres d'importation.
+const today = '2026-12-28';
+const comparable = {value:200,url:'https://example.org/annonce',seen:today};
+const lot = {...sample,fr:100,shipping:5,buyerFee:2,frMarket:comparable};
+const x = calc(lot,c,today);
+assert.equal(x.buy,107);
+assert.equal(x.frSale,170);
+assert.equal(x.frNet,53);
+assert.equal(x.frTarget,130);
+assert(qualifies(x,c,'both',true));
+assert.equal(calc(lot,{...c,tax:500,fees:150,vat:500,cut:99,rate:2},today).frNet,53);
+assert.equal(calc(lot,{...c,frFees:120,frCut:95},today).net,x.net);
+assert.equal(calc({...lot,frMarket:null,resale:comparable},c,today).frSale,200);
+assert.equal(calc({...lot,frMarket:{...comparable,seen:'2026-11-30'}},c,today).frNet,null);
+assert.equal(calc({...lot,frMarket:{...comparable,url:'javascript:alert(1)'}},c,today).frSale,null);
+assert.equal(calc({...lot,maLimit:1000},c,today).saleDH,850);
+for(const key of Object.keys(byMarket)){
+  for(const state of ['Rupture','Variante','Ancien','Écarté']){
+    assert(!qualifies({...x,state},c,key));
+  }
+  assert(!qualifies({...x,buy:400.01},c,key));
+  assert(!qualifies(calc({...lot,validUntil:'2026-12-27'},c,today),c,key));
+  assert(!qualifies(calc(lot,c,'2027-01-19'),c,key));
+  for (const n of [-10,0,0.004,null,NaN]) {
+    assert(!qualifies({...x,net:n,noDuty:n,frNet:n},{...c,goal:0},key));
+  }
+}
+assert(!qualifies({...x,frNet:null},c,'both'));
+assert(!qualifies({...x,net:-1},c,'both'));
+assert(qualifies({...x,net:-1},c,'fr'));
+assert(qualifies({...x,net:-1},c,'free'));
+assert(qualifies({...x,frNet:0.01},c,'both'));
+assert(!qualifies({...x,frNet:0.01},c,'both',true));
+const feed=JSON.parse(read('veille.json'));
+const catalogue=[...new Map([...db.products,...feed.products].map(p=>[p.id,p])).values()];
+const prices=catalogue.map(p=>calc(p,c,feed.checked||today));
+for (const key of Object.keys(byMarket)){
+  const good=prices.filter(p=>qualifies(p,c,key));
+  assert(good.every(p=>Number.isFinite(byMarket[key](p))&&byMarket[key](p)>=0.005-1e-8));
+  console.log(key,good.length,'dont',good.filter(p=>qualifies(p,c,key,true)).length,'à la cible');
+}
+console.table(prices.filter(p=>Object.keys(byMarket).some(k=>qualifies(p,c,k))).map(p=>[p.id,p.buy,p.frSale,p.frNet,p.saleDH,+p.net.toFixed(2),+p.noDuty.toFixed(2)]));

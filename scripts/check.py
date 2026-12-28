@@ -40,6 +40,17 @@ for group in [data["products"], feed["products"]]:
             valid_url(s["url"])
             assert s["host"] == urlparse(s["url"]).hostname.removeprefix("www.")
             assert s["stock"]
+        if p.get("buyerFee") is not None:
+            assert 0 <= p["buyerFee"] <= 400
+        if p.get("maLimit") is not None:
+            assert 0 < p["maLimit"] <= p["ma"]
+        if p.get("frMarket"):
+            r = p["frMarket"]
+            valid_url(r["url"])
+            assert r["value"] > 0 and r["note"]
+            date.fromisoformat(r["seen"])
+            if r.get("validUntil"):
+                assert date.fromisoformat(r["validUntil"]) >= date.fromisoformat(r["seen"])
         if p.get("resale"):
             valid_url(p["resale"]["url"])
             assert p["resale"]["value"] > 0
@@ -50,4 +61,3 @@ for group in [offers, feed["avantages"]]:
         valid_url(item["source"])
         assert item["prix"] and item["nom"] and item["categorie"]
 print("Données valides", len(data["products"]), "produits initiaux et", len(offers), "offres initiales.")
-
