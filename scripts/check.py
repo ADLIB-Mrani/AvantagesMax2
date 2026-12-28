@@ -1,5 +1,5 @@
 """Contrôles de cohérence des données du site. Python 3, aucune dépendance."""
-import json
+import json, re
 from datetime import date
 from pathlib import Path
 from urllib.parse import urlparse
@@ -40,6 +40,20 @@ for group in [data["products"], feed["products"]]:
             valid_url(s["url"])
             assert s["host"] == urlparse(s["url"]).hostname.removeprefix("www.")
             assert s["stock"]
+        if p['frSource'].get('direct'):
+            u = urlparse(p['frSource']['url'])
+            if u.hostname in ('leboncoin.fr','www.leboncoin.fr'):
+                assert re.fullmatch(r'/ad/[a-z_0-9]+/[0-9]+/?',u.path)
+                seen = date.fromisoformat(p['seen'])
+                assert 0 <= (seen-date.fromisoformat(p['listed'])).days <= 14
+                assert 0 <= (date.fromisoformat(p['validUntil'])-seen).days <= 2
+            assert p.get('pickup') or p.get('delivery') is True
+            if p.get('pickup'):
+                assert 0 <= p['distanceKm'] <= 30 and p['pickupFee'] >= 0
+            if p.get('delivery'):
+                assert p['shipping'] >= 0 and p['buyerFee'] >= 0
+            if p.get('frMarket'):
+                assert p['frMarket']['url'] != p['frSource']['url']
         if p.get("buyerFee") is not None:
             assert 0 <= p["buyerFee"] <= 400
         if p.get("maLimit") is not None:

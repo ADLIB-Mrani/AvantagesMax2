@@ -261,7 +261,8 @@
         "url": "https://digistore.fr/dji-mic-2-1-emetteur-1-recepteur/",
         "host": "digistore.fr",
         "age": "yesterday",
-        "stock": "Expédition annoncée sous 4 à 5 jours ouvrés"
+        "stock": "Expédition sous 4 à 5 jours ouvrés. Port offert présumé pour cette commande en métropole, à confirmer au panier.",
+        "direct": true
       },
       "maSource": {
         "url": "https://www.leprix.ma/microphones/dji/mic-2.htm",
@@ -305,7 +306,9 @@
         "url": "https://www.leboncoin.fr/cl/photo_audio_video/rp_auvergne-rhone-alpes/p-5",
         "seen": "2026-12-28",
         "note": "Kit 1 TX + 1 RX annoncé comme neuf. Ne pas confondre avec le kit à deux émetteurs."
-      }
+      },
+      "delivery": true,
+      "buyerFee": 0
     },
     {
       "condition": "Seconde main",
@@ -471,6 +474,430 @@
           "url": "https://www.leboncoin.fr/ck/photo_audio_video/casque-sony-wh-1000xm4"
         }
       ]
+    },
+    {
+      "id": 73,
+      "name": "PS4 · manette et 3 jeux à vérifier",
+      "category": "Jeux",
+      "condition": "Seconde main",
+      "state": "À étudier",
+      "batch": "lyon-3",
+      "seen": "2026-12-28",
+      "listed": "2026-12-25",
+      "validUntil": "2026-12-30",
+      "fr": 70,
+      "city": "Tramoyes",
+      "delivery": false,
+      "shipping": 0,
+      "buyerFee": 0,
+      "frSource": {
+        "url": "https://www.leboncoin.fr/ad/consoles/3335168293",
+        "host": "leboncoin.fr",
+        "age": "today",
+        "stock": "Bon état annoncé · retrait uniquement · profil affiché 5/5 sur un seul avis",
+        "direct": true
+      },
+      "caution": "Vérifier les 3 disques sur place",
+      "note": "Photo avec une console, une manette et trois boîtes. Le texte ne détaille ni les jeux ni les câbles. Vérifie que le prix couvre les disques de GTA V, Modern Warfare et WWII. Ne paie rien avant un essai du lecteur, du HDMI et de la manette. N’attribue aucune valeur à un compte ou à un code.",
+      "frMarket": {
+        "value": 128,
+        "url": "https://www.leboncoin.fr/ck/consoles/ps4-fat/p-6",
+        "seen": "2026-12-28",
+        "note": "Hypothèse de ventes séparées avant décote. PS4 standard avec manette à 100 €, GTA V à 10 €, Modern Warfare à 10 € et WWII à 8 €. La vente du lot en une fois peut rapporter moins. Sans les jeux, une revente à 85 € ne laisserait que 3,01 € avant trajet. Vérifie la capacité et les câbles."
+      },
+      "ma": 1600,
+      "maSource": {
+        "url": "https://chennaq.com/estimer/ps4",
+        "host": "chennaq.com",
+        "age": "last week",
+        "stock": "Médiane d’annonces. Bas du marché à 1 400 DH, sans bonus pour les accessoires ou jeux."
+      },
+      "checks": [
+        {
+          "label": "GTA V sur PS4 · 10 €",
+          "url": "https://www.leboncoin.fr/ck/jeux_video/jeux-ps4-gta"
+        },
+        {
+          "label": "Modern Warfare · 10 € et WWII · 8 €",
+          "url": "https://www.leboncoin.fr/ck/jeux_video/jeux-ps4-call-of-duty"
+        },
+        {
+          "label": "Autre lot local avec huit jeux · 130 €",
+          "url": "https://www.leboncoin.fr/ad/consoles/3336110234"
+        },
+        {
+          "label": "Frais de transaction selon le mode de remise",
+          "url": "https://assistance.leboncoin.info/hc/fr/articles/360000036020-Acheteur-combien-co%C3%BBte-la-Transaction-s%C3%A9curis%C3%A9e"
+        }
+      ],
+      "maLimit": 1400,
+      "pickup": "Tramoyes",
+      "distanceKm": 17,
+      "pickupFee": 1.99
+    },
+    {
+      "id": 74,
+      "name": "PS4 Standard · manette et casque",
+      "category": "Jeux",
+      "condition": "Seconde main",
+      "state": "À étudier",
+      "batch": "lyon-3",
+      "seen": "2026-12-28",
+      "listed": "2026-12-22",
+      "validUntil": "2026-12-30",
+      "fr": 65,
+      "city": "Villeurbanne",
+      "delivery": true,
+      "shipping": 6.49,
+      "buyerFee": 3.95,
+      "frSource": {
+        "url": "https://www.leboncoin.fr/ad/consoles/3333946446",
+        "host": "leboncoin.fr",
+        "age": "today",
+        "stock": "Très bon état annoncé · retrait ou expédition · aucune note visible",
+        "direct": true
+      },
+      "caution": "Confirmer la capacité et le lecteur",
+      "note": "Console, manette et casque bleu visibles. Les câbles HDMI et secteur sont annoncés. L’année 2018 indiquée et le boîtier de première génération méritent une vérification du numéro CUH et de la capacité. Préfère un essai sur place avant paiement.",
+      "frMarket": {
+        "value": 110,
+        "url": "https://www.leboncoin.fr/ck/consoles/ps4-fat/p-6",
+        "seen": "2026-12-28",
+        "note": "PS4 standard 500 Go avec manette à 100 € et casque filaire bleu comparable à 10 €, en ventes séparées. La marque du casque reste inconnue."
+      },
+      "ma": 1600,
+      "maSource": {
+        "url": "https://chennaq.com/estimer/ps4",
+        "host": "chennaq.com",
+        "age": "last week",
+        "stock": "Médiane d’annonces. Bas du marché à 1 400 DH, sans bonus pour les accessoires ou jeux."
+      },
+      "checks": [
+        {
+          "label": "Casque filaire bleu et noir · 10 €",
+          "url": "https://www.leboncoin.fr/ck/jeux_video/casque-gamer/p-5"
+        },
+        {
+          "label": "Frais de transaction selon le mode de remise",
+          "url": "https://assistance.leboncoin.info/hc/fr/articles/360000036020-Acheteur-combien-co%C3%BBte-la-Transaction-s%C3%A9curis%C3%A9e"
+        }
+      ],
+      "maLimit": 1400,
+      "pickup": "Villeurbanne",
+      "distanceKm": 4,
+      "pickupFee": 1.99
+    },
+    {
+      "id": 75,
+      "name": "Nintendo Switch OLED · blanche avec housse",
+      "category": "Jeux",
+      "condition": "Seconde main",
+      "state": "À étudier",
+      "batch": "lyon-3",
+      "seen": "2026-12-28",
+      "listed": "2026-12-24",
+      "validUntil": "2026-12-30",
+      "fr": 150,
+      "city": "Vénissieux",
+      "delivery": false,
+      "shipping": 0,
+      "buyerFee": 0,
+      "frSource": {
+        "url": "https://www.leboncoin.fr/ad/consoles/3334871832",
+        "host": "leboncoin.fr",
+        "age": "today",
+        "stock": "Très bon état annoncé · remise en main propre · aucune note visible",
+        "direct": true
+      },
+      "caution": "Tester le dock et les Joy-Con",
+      "note": "Première image cohérente avec des accessoires blancs. Le vendeur mentionne une boîte, une housse, deux Joy-Con, le support, le dock et un câble USB-C. Confirmer l’adaptateur secteur et le câble HDMI. Vérifier la connexion en ligne, l’écran et les joysticks. Repère marocain particulièrement bas à Salé.",
+      "frMarket": {
+        "value": 199,
+        "url": "https://www.leboncoin.fr/ck/consoles/ecran-nintendo-switch-oled",
+        "seen": "2026-12-28",
+        "note": "Switch OLED complète avec housse et protection à 199 €. D’autres lots sont affichés autour de 200 € dans la métropole. Le prix réellement conclu reste inconnu."
+      },
+      "ma": 2200,
+      "maSource": {
+        "url": "https://damjitech.com/fr/listing/nintendo-switch-oled-64-go-sale--37klzdl4ymss4i7q8cg311y66",
+        "host": "damjitech.com",
+        "age": "today",
+        "stock": "Switch OLED blanche de 64 Go à Salé. Fourchette large selon les accessoires."
+      },
+      "checks": [
+        {
+          "label": "Autre OLED à Vénissieux · 200 €",
+          "url": "https://www.leboncoin.fr/ad/consoles/3334926053"
+        },
+        {
+          "label": "Autre OLED blanche à Agadir · 2 600 DH",
+          "url": "https://damjitech.com/en/listing/nintendo-switch-oled-64-go-blanc-agadir--b6vq88jyzjidsl45w68fc2con"
+        },
+        {
+          "label": "Frais de transaction selon le mode de remise",
+          "url": "https://assistance.leboncoin.info/hc/fr/articles/360000036020-Acheteur-combien-co%C3%BBte-la-Transaction-s%C3%A9curis%C3%A9e"
+        }
+      ],
+      "pickup": "Vénissieux",
+      "distanceKm": 9,
+      "pickupFee": 1.99
+    },
+    {
+      "id": 76,
+      "name": "Sony WH-1000XM4 · noir",
+      "category": "Audio",
+      "condition": "Seconde main",
+      "state": "À étudier",
+      "batch": "lyon-3",
+      "seen": "2026-12-28",
+      "listed": "2026-12-16",
+      "validUntil": "2026-12-30",
+      "fr": 80,
+      "city": "Paris 1er",
+      "delivery": true,
+      "shipping": 3.99,
+      "buyerFee": 4.7,
+      "frSource": {
+        "url": "https://www.leboncoin.fr/ad/photo_audio_video/3330851885",
+        "host": "leboncoin.fr",
+        "age": "today",
+        "stock": "Très bon état annoncé · envoi proposé sous 24 h · 4,9/5 sur 413 avis",
+        "direct": true
+      },
+      "caution": "Confirmer les accessoires et la batterie",
+      "note": "Le profil affiche 4,9/5 sur 413 avis. Une autre annonce très proche du même vendeur a été écartée pour éviter un doublon. Photo cohérente avec un casque noir, authenticité non établie. Exige une vidéo de détection par Sony Sound Connect, l’essai de la réduction de bruit et un contrôle des charnières. Aucun accessoire inclus n’est précisé.",
+      "frMarket": {
+        "value": 139,
+        "url": "https://www.leboncoin.fr/ck/photo_audio_video/xm5/p-2",
+        "seen": "2026-12-28",
+        "note": "WH-1000XM4 à 139 € à Aix-en-Provence, très bon état. Des exemplaires sont aussi affichés à 110–120 €. À 110 € avant décote, cet achat est à écarter. La marge dépend du prix effectivement obtenu."
+      },
+      "ma": 2100,
+      "maSource": {
+        "url": "https://chennaq.com/estimer/sony-wh-1000xm4",
+        "host": "chennaq.com",
+        "age": "last week",
+        "stock": "Trois annonces seulement. Fourchette basse retenue à 1 700 DH."
+      },
+      "checks": [
+        {
+          "label": "Autre annonce à Lyon 7e · 140 €",
+          "url": "https://www.leboncoin.fr/ad/photo_audio_video/3331734896"
+        },
+        {
+          "label": "Prix plus bas observés entre 110 et 120 €",
+          "url": "https://www.leboncoin.fr/ck/photo_audio_video/casque-sony-1000xm4/p-6"
+        },
+        {
+          "label": "Frais de transaction selon le mode de remise",
+          "url": "https://assistance.leboncoin.info/hc/fr/articles/360000036020-Acheteur-combien-co%C3%BBte-la-Transaction-s%C3%A9curis%C3%A9e"
+        }
+      ],
+      "maLimit": 1700
+    },
+    {
+      "id": 77,
+      "name": "Sony WH-1000XM4 · beige",
+      "category": "Audio",
+      "condition": "Seconde main",
+      "state": "À étudier",
+      "batch": "lyon-3",
+      "seen": "2026-12-28",
+      "listed": "2026-12-22",
+      "validUntil": "2026-12-30",
+      "fr": 90,
+      "city": "Aix-en-Provence",
+      "delivery": true,
+      "shipping": 3.99,
+      "buyerFee": 5.2,
+      "frSource": {
+        "url": "https://www.leboncoin.fr/ad/photo_audio_video/3333830025",
+        "host": "leboncoin.fr",
+        "age": "today",
+        "stock": "Très bon état annoncé · 5/5 sur 12 avis · expédition proposée",
+        "direct": true
+      },
+      "caution": "Authenticité à contrôler",
+      "note": "Photo d’un casque clair. Deux annonces de couleurs différentes présentent des photos sur un fond proche et des villes différentes. Confirmer la provenance, la facture et le fonctionnement avec Sony Sound Connect. Ne jamais payer en dehors de la plateforme.",
+      "frMarket": {
+        "value": 150,
+        "url": "https://www.leboncoin.fr/ad/photo_audio_video/3326265731",
+        "seen": "2026-12-28",
+        "note": "Autre casque argent en excellent état à Lyon 7e. Les prix de 110 à 120 € constatés pour d’autres états peuvent faire disparaître le gain. Pas de boîte supposée."
+      },
+      "ma": 2100,
+      "maSource": {
+        "url": "https://chennaq.com/estimer/sony-wh-1000xm4",
+        "host": "chennaq.com",
+        "age": "last week",
+        "stock": "Trois annonces seulement. Fourchette basse retenue à 1 700 DH."
+      },
+      "checks": [
+        {
+          "label": "Autre annonce à Lyon 7e · 140 €",
+          "url": "https://www.leboncoin.fr/ad/photo_audio_video/3331734896"
+        },
+        {
+          "label": "Prix plus bas observés entre 110 et 120 €",
+          "url": "https://www.leboncoin.fr/ck/photo_audio_video/casque-sony-1000xm4/p-6"
+        },
+        {
+          "label": "Frais de transaction selon le mode de remise",
+          "url": "https://assistance.leboncoin.info/hc/fr/articles/360000036020-Acheteur-combien-co%C3%BBte-la-Transaction-s%C3%A9curis%C3%A9e"
+        }
+      ],
+      "maLimit": 1700
+    },
+    {
+      "id": 78,
+      "name": "Samsung Galaxy Watch6 · noire",
+      "category": "Montres",
+      "condition": "Seconde main",
+      "state": "À étudier",
+      "batch": "lyon-3",
+      "seen": "2026-12-28",
+      "listed": "2026-12-15",
+      "validUntil": "2026-12-30",
+      "fr": 49,
+      "city": "Portes-lès-Valence",
+      "delivery": true,
+      "shipping": 2.49,
+      "buyerFee": 3.15,
+      "frSource": {
+        "url": "https://www.leboncoin.fr/ad/telephones_objets_connectes/3330094319",
+        "host": "leboncoin.fr",
+        "age": "today",
+        "stock": "Très bon état annoncé · profil créé en 2014 · aucune note visible",
+        "direct": true
+      },
+      "caution": "Confirmer la référence et le chargeur",
+      "note": "Photo d’une montre allumée. La description indique Watch6 et 16 Go, le champ modèle indique « Autre ». Demander le numéro SM-R, la taille et la preuve de réinitialisation. Vérifier le chargeur, la batterie et l’appairage avant de valider la réception.",
+      "frMarket": {
+        "value": 80,
+        "url": "https://www.leboncoin.fr/c/telephones_objets_connectes/phone_brand%3Asamsung%2Bphone_memory%3A16go/p-3",
+        "seen": "2026-12-28",
+        "note": "Modèle 40 mm Bluetooth graphite à 80 €. Le diamètre et la version de l’annonce restent à confirmer. Marge trop faible si un chargeur est à acheter."
+      },
+      "ma": 1200,
+      "maSource": {
+        "url": "https://chennaq.com/estimer/galaxy-watch-6",
+        "host": "chennaq.com",
+        "age": "last week",
+        "stock": "Médiane Watch6. Plafond au bas du marché à 1 125 DH."
+      },
+      "checks": [
+        {
+          "label": "Frais de transaction selon le mode de remise",
+          "url": "https://assistance.leboncoin.info/hc/fr/articles/360000036020-Acheteur-combien-co%C3%BBte-la-Transaction-s%C3%A9curis%C3%A9e"
+        }
+      ],
+      "maLimit": 1125
+    },
+    {
+      "id": 79,
+      "name": "Sony WH-1000XM4 · housse et câbles",
+      "category": "Audio",
+      "condition": "Seconde main",
+      "state": "À étudier",
+      "batch": "lyon-3",
+      "seen": "2026-12-28",
+      "listed": "2026-12-26",
+      "validUntil": "2026-12-30",
+      "fr": 105,
+      "city": "Crémieu",
+      "delivery": true,
+      "shipping": 5.99,
+      "buyerFee": 5.95,
+      "frSource": {
+        "url": "https://www.leboncoin.fr/ad/photo_audio_video/3335594747",
+        "host": "leboncoin.fr",
+        "age": "today",
+        "stock": "Très bon état annoncé · vendeur affiché 5/5 sur 26 avis",
+        "direct": true
+      },
+      "caution": "Écart de prix très faible",
+      "note": "Photo de la housse et du casque. Câbles jack et USB annoncés. Le port est compté, même si Crémieu apparaît dans la recherche lyonnaise. Vérifie facture, charnières et batterie avant de payer.",
+      "frMarket": {
+        "value": 150,
+        "url": "https://www.leboncoin.fr/ad/photo_audio_video/3312064796",
+        "seen": "2026-12-28",
+        "note": "Prix de présentation relevé à Lyon 2e. Le repère à 140 € ne couvre déjà plus l’achat après décote et frais. Aucune garantie de reprise."
+      },
+      "ma": 2100,
+      "maSource": {
+        "url": "https://chennaq.com/estimer/sony-wh-1000xm4",
+        "host": "chennaq.com",
+        "age": "last week",
+        "stock": "Trois annonces seulement. Fourchette basse retenue à 1 700 DH."
+      },
+      "checks": [
+        {
+          "label": "Autre annonce à Lyon 7e · 140 €",
+          "url": "https://www.leboncoin.fr/ad/photo_audio_video/3331734896"
+        },
+        {
+          "label": "Prix plus bas observés entre 110 et 120 €",
+          "url": "https://www.leboncoin.fr/ck/photo_audio_video/casque-sony-1000xm4/p-6"
+        },
+        {
+          "label": "Frais de transaction selon le mode de remise",
+          "url": "https://assistance.leboncoin.info/hc/fr/articles/360000036020-Acheteur-combien-co%C3%BBte-la-Transaction-s%C3%A9curis%C3%A9e"
+        }
+      ],
+      "maLimit": 1700
+    },
+    {
+      "id": 80,
+      "name": "Sony WH-1000XM4 · noir, sans étui confirmé",
+      "category": "Audio",
+      "condition": "Seconde main",
+      "state": "À étudier",
+      "batch": "lyon-3",
+      "seen": "2026-12-28",
+      "listed": "2026-12-22",
+      "validUntil": "2026-12-30",
+      "fr": 100,
+      "city": "Marseille 2e",
+      "delivery": true,
+      "shipping": 3.99,
+      "buyerFee": 5.7,
+      "frSource": {
+        "url": "https://www.leboncoin.fr/ad/photo_audio_video/3333831078",
+        "host": "leboncoin.fr",
+        "age": "today",
+        "stock": "Très bon état annoncé · 5/5 sur 12 avis",
+        "direct": true
+      },
+      "caution": "Accessoires et provenance à vérifier",
+      "note": "Photo d’un casque noir. Fond proche de celui du modèle beige annoncé à Aix-en-Provence. Vérifie la facture, la provenance, l’application Sony et les charnières. Les accessoires ne sont pas détaillés.",
+      "frMarket": {
+        "value": 139,
+        "url": "https://www.leboncoin.fr/ck/photo_audio_video/xm5/p-2",
+        "seen": "2026-12-28",
+        "note": "Même référence annoncée 139 € en très bon état. Au vu des annonces moins chères, ne retenir qu’en présence d’un acheteur confirmé."
+      },
+      "ma": 2100,
+      "maSource": {
+        "url": "https://chennaq.com/estimer/sony-wh-1000xm4",
+        "host": "chennaq.com",
+        "age": "last week",
+        "stock": "Trois annonces seulement. Fourchette basse retenue à 1 700 DH."
+      },
+      "checks": [
+        {
+          "label": "Autre annonce à Lyon 7e · 140 €",
+          "url": "https://www.leboncoin.fr/ad/photo_audio_video/3331734896"
+        },
+        {
+          "label": "Prix plus bas observés entre 110 et 120 €",
+          "url": "https://www.leboncoin.fr/ck/photo_audio_video/casque-sony-1000xm4/p-6"
+        },
+        {
+          "label": "Frais de transaction selon le mode de remise",
+          "url": "https://assistance.leboncoin.info/hc/fr/articles/360000036020-Acheteur-combien-co%C3%BBte-la-Transaction-s%C3%A9curis%C3%A9e"
+        }
+      ],
+      "maLimit": 1700
     }
   ],
   "avantages": []

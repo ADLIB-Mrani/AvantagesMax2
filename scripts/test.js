@@ -9,7 +9,7 @@ const src = read('app.js').split('function render(){')[0];
 const {calc, defaults, scenario, goalMet, qualifies, byMarket} = vm.runInNewContext(src + '\n({calc,defaults,scenario,goalMet,qualifies,byMarket})',{URL});
 const c = {...defaults, goal:30, cut:15, fees:10, tax:20, vat:0, rate:11.08, budget:400};
 const sample = {fr:160.32,shipping:0,ma:2919,seen:'2026-12-26',state:'À étudier'};
-const mic = calc(sample,c);
+const mic = calc(sample,c,'2026-12-26');
 assert.equal(mic.noDuty.toFixed(2), '53.61');
 assert.equal(mic.net.toFixed(2), '33.61');
 assert.equal(mic.target, 163.93);
@@ -34,12 +34,13 @@ console.log('Calculs vérifiés pour',db.products.length,'produits.');
 // Les calculs français sont indépendants des paramètres d'importation.
 const today = '2026-12-28';
 const comparable = {value:200,url:'https://example.org/annonce',seen:today};
-const lot = {...sample,fr:100,shipping:5,buyerFee:2,frMarket:comparable};
+const lot = {...sample,fr:100,shipping:5,buyerFee:2,frMarket:comparable,delivery:true,
+  frSource:{url:'https://example.org/article/777',direct:true}};
 const x = calc(lot,c,today);
 assert.equal(x.buy,107);
 assert.equal(x.frSale,170);
 assert.equal(x.frNet,53);
-assert.equal(x.frTarget,130);
+assert.equal(x.frTarget,140);
 assert(qualifies(x,c,'both',true));
 assert.equal(calc(lot,{...c,tax:500,fees:150,vat:500,cut:99,rate:2},today).frNet,53);
 assert.equal(calc(lot,{...c,frFees:120,frCut:95},today).net,x.net);
@@ -73,3 +74,39 @@ for (const key of Object.keys(byMarket)){
   console.log(key,good.length,'dont',good.filter(p=>qualifies(p,c,key,true)).length,'à la cible');
 }
 console.table(prices.filter(p=>Object.keys(byMarket).some(k=>qualifies(p,c,k))).map(p=>[p.id,p.buy,p.frSale,p.frNet,p.saleDH,+p.net.toFixed(2),+p.noDuty.toFixed(2)]));
+
+assert.equal(defaults.frGoal,20);
+assert.equal(defaults.goal,30);
+assert(qualifies({...x,frNet:20,net:30},c,'both',true));
+assert(!qualifies({...x,frNet:20,net:29.99},c,'both',true));
+assert(!qualifies({...x,frNet:19.99,net:90},c,'both',true));
+assert(qualifies({...x,frNet:20,net:0},c,'fr',true));
+assert(!qualifies({...x,frNet:19.99},c,'fr',true));
+const privateAd = {...lot,seen:today,listed:today,validUntil:'2026-12-30',
+  pickup:'Lyon',distanceKm:30,pickupFee:1.99,frSource:{url:'https://www.leboncoin.fr/ad/consoles/111',direct:true}};
+assert.equal(calc(privateAd,c,today).buy,101.99);
+assert.equal(calc(privateAd,c,today,'livraison').buy,107);
+assert(qualifies(calc(privateAd,c,today,'local'),c,'both',true));
+assert(!qualifies(calc({...privateAd,distanceKm:30.1},c,today,'local'),c,'fr'));
+assert.equal(calc({...privateAd,distanceKm:30.1},c,today).buy,107);
+for(const patch of [{delivery:false},{buyerFee:null},{shipping:null},{listed:'2026-12-01'},
+  {frSource:{direct:true,url:'https://www.leboncoin.fr/ck/consoles/ps4'}},{frSource:{url:'https://example.org'}}]){
+  assert(!qualifies(calc({...privateAd,...patch},c,today,'livraison'),c,'fr'));
+}
+for(const zone of ['local','livraison','any']){
+ const list=catalogue.map(p=>calc(p,c,feed.checked,zone));
+ for(const k of Object.keys(byMarket)){
+  const valid=list.filter(p=>qualifies(p,c,k,true));
+  assert(valid.every(p=>p.frSource.direct && (zone==='local'?p.distanceKm<=30:zone==='livraison'?p.delivery&&!p.pickup:true)));
+  assert(valid.every(p=> k==='both'? p.frNet>=20&&p.net>=30-1e-8:byMarket[k](p)>=(k==='fr'?20:30)-1e-8));
+  console.log(zone,k,'objectifs',valid.map(p=>p.id));
+ }
+}
+assert.equal(calc(privateAd,{...c,trip:8},today,'local').buy,109.99);
+assert.equal(calc(privateAd,{...c,trip:8},today,'livraison').buy,107);
+assert(!qualifies(calc({...privateAd,frSource:{url:'https://example.net/search',direct:true}},c,today),c,'fr'));
+const iconApi=vm.runInNewContext(src+'\n({iconKind,art})',{URL});
+for (const p of catalogue) assert(iconApi.art[iconApi.iconKind(p)]?.[3]?.length>0);
+for (const [name,kind] of [['PS4','ps'],['Sony WH-1000XM4','headphones'],['Switch OLED','handheld'],['Galaxy Watch6','watch'],['DJI Mic 2','mic']]){
+  assert.equal(iconApi.iconKind({name,category:'Audio'}),kind);
+}
