@@ -9,6 +9,8 @@ const strip=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLower
 const age=a=>({'today':'le jour du relevé','yesterday':'la veille','last week':'la semaine précédente','last month':'le mois précédent'}[a]||String(a||'non datée').replace(/(\d+) days? ago/,'$1 j avant').replace(/(\d+) weeks? ago/,'$1 sem. avant').replace(/(\d+) months? ago/,'$1 mois avant'));
 // Miniatures vectorielles internes. Aucun contenu de l'annonce n'entre dans le SVG.
 const art={
+  consoleDJ:['#ebe9ff','#3e366d','#afa9ef','<rect x="3" y="12" width="50" height="32" fill="white" rx="5"/><g fill="var(--a)"><circle cx="15" cy="27" r="8"/><circle cx="41" cy="27" r="8"/></g><path d="M25 19v13m6-13v13m-8-7h4m2 3h4m-9 10h8m-21 0h8m18 0h8"/>'],
+  device:['#ffe9e4','#742f28','#eb8069','<rect x="3" y="18" width="50" height="22" rx="5" fill="var(--a)"/><g fill="white"><circle cx="12" cy="29" r="5"/><circle cx="25" cy="29" r="5"/><circle cx="42" cy="29" r="7"/></g><path d="M42 29l3-3M12 28v2m13-2v2"/>'],
   pad:['#e9ecff','#343973','#868adc','<path fill="white" d="M8 21Q10 10 21 15h14q11-5 13 6l4 16q0 11-9 5l-8-8H21l-8 8q-9 6-9-5Z"/><path d="M13 24h10m-5-5v10"/><circle fill="currentColor" cx="39" cy="21" r="2"/><circle fill="var(--a)" cx="43" cy="27" r="2"/><path d="M25 29h6"/>'],
   ps:['#e4effd','#21416c','#719fce','<path fill="var(--a)" d="M5 18l7-7h38l-6 7Z"/><path fill="white" d="M5 18h39v14H5Z"/><path fill="var(--a)" d="M44 18l6-7v14l-6 7Z"/><path d="M5 25h39m-20-7v14"/><path fill="white" d="M25 34q1-8 8-5h8q7-3 8 5l2 9q0 6-6 1l-4-4h-8l-4 4q-6 5-6-1Z"/><path d="M29 34h5m-2.5-2.5v5m10-2h1m2 2h1"/>'],
   handheld:['#fff0dd','#513b30','#ef9467','<rect fill="white" x="3" y="12" width="50" height="32" rx="8"/><path fill="var(--a)" d="M13 12H9q-6 1-6 8v16q0 7 10 8zm30 0h3q7 1 7 8v16q0 7-10 8Z"/><path fill="currentColor" d="M17 16h22v24H17Z"/><path stroke="white" d="m22 27 5-5m1 10 6-6"/><path d="M6 22h4m-2-2v4m39 8h1m1-9h1M7 32h1"/>'],
@@ -22,6 +24,8 @@ const art={
 };
 function iconKind(p){
   const n=strip(p.name+' '+p.category);
+  if(/ddj-/.test(n))return 'consoleDJ';
+  if(/scarlett/.test(n))return 'device';
   if(/ps[345]|playstation|xbox/.test(n))return 'ps';
   if(/switch|steam deck|ps vita|3ds/.test(n))return 'handheld';
   if(/jeux|console|manette/.test(n))return 'pad';
@@ -42,7 +46,7 @@ function productIcon(p){
   return node;
 }
 const defaults={budget:400,trip:0,frGoal:20,goal:30,cut:15,fees:10,tax:20,vat:0,rate:11.08,frCut:15,frFees:10};
-let db,products=[],perks=[],visible=[],shown=[],lastUpdate,market='both';
+let db,products=[],perks=[],visible=[],shown=[],lastUpdate,market='best';
 function config(){
   return Object.fromEntries(Object.keys(defaults).map(k=>{
     const f=$(k), v=f.valueAsNumber;
@@ -94,7 +98,8 @@ function calc(p,c,today=parisDay(),zone='any'){
   const trip=pickup?c.trip:0;
   const buy=cents(p.fr+shipping+buyerFee+trip);
   const offer=frenchOffer(p,today);
-  const saleFR=offer?floorCent(offer.value*(offer.kind==='reprise'?1:1-c.frCut/100)):null;
+  const frBasis=offer?.kind==='annonce'&&Number.isFinite(p.frLimit)&&p.frLimit>0?Math.min(p.frLimit,offer.value):offer?.value;
+  const saleFR=offer?floorCent(frBasis*(offer.kind==='reprise'?1:1-c.frCut/100)):null;
   const basis=Math.min(p.ma,p.maLimit??p.ma);
   const saleDH=floorCent(basis*(1-c.cut/100)),sale=saleDH/c.rate;
   const stale=!current(p.seen,today)||(p.validUntil&&today>p.validUntil);
@@ -106,12 +111,17 @@ const goalMet=(n,c,fr=false)=>Number.isFinite(n)&&n+1e-8>=(fr?c.frGoal:c.goal);
 const positive=x=>Number.isFinite(x)&&cents(x)>0;
 const gain=x=>Number.isFinite(x)?(positive(x)?'+':'')+euro(cents(x)):'—';
 const tone=(x,c,fr=false)=>!Number.isFinite(x)?'missing':positive(x)?(goalMet(x,c,fr)?'pos goal':'pos'):'neg';
-const byMarket={both:p=>p.frNet===null?null:Math.min(p.frNet,p.net),fr:p=>p.frNet,ma:p=>p.net,free:p=>p.noDuty};
+const bestOf=(x,y)=>Math.max(Number.isFinite(x)?x:-Infinity,Number.isFinite(y)?y:-Infinity);
+const modelOf=p=>p.model||p.name.split(' · ')[0];
+const conditionOf=p=>p.condition==='Seconde main'?'occasion':p.condition==='Neuf annoncé'?'neuf':'autre';
+const storeName=p=>({'leboncoin.fr':'Leboncoin','sonovente.com':'SonoVente','woodbrass.com':'Woodbrass','mpb.com':'MPB','cdiscount.com':'Cdiscount','digistore.fr':'Digistore','photospecialist.fr':'Photospecialist','stars-music.fr':"Star’s Music"})[p.frSource.host]||p.frSource.host;
+const byMarket={best:p=>bestOf(p.frNet,p.net),both:p=>p.frNet===null?null:Math.min(p.frNet,p.net),fr:p=>p.frNet,ma:p=>p.net,free:p=>p.noDuty};
 function qualifies(p,c,key,goalOnly=false){
   if(!p.accessible||p.state!=='À étudier'||!Number.isFinite(p.buy)||p.buy<=0||p.buy>Math.min(c.budget,400))return false;
   const result=byMarket[key](p);
   if(!positive(result))return false;
   if(!goalOnly)return true;
+  if(key==='best')return (positive(p.frNet)&&goalMet(p.frNet,c,true))||(positive(p.net)&&goalMet(p.net,c));
   if(key==='both')return goalMet(p.frNet,c,true)&&goalMet(p.net,c);
   return goalMet(result,c,key==='fr');
 }
@@ -125,6 +135,9 @@ function updateView(){
   u.searchParams.set('marche',market);
   u.searchParams.set('selection',$('filter').value);
   u.searchParams.set('zone',$('zone').value);
+  for(const id of ['etat','site','cat','sort']){
+    if($(id).value&&$(id).value!=='variety')u.searchParams.set(id,$(id).value);else u.searchParams.delete(id);
+  }
   history.replaceState(null,'',u);render();
 }
 function render(){
@@ -132,8 +145,10 @@ function render(){
   const all=products.map(p=>calc(p,c,today,zone));
   const f=$('filter').value,q=strip($('q').value.trim());
   const subset=all.filter(p=>(!$('cat').value||$('cat').value===p.category)&&
-    strip([p.name,p.category,p.pickup,p.city].join(' ')).includes(q)&&
-    (f!=='new'||p.seen>db.date)&&(f!=='used'||p.condition==='Seconde main'));
+    (!$('site').value||$('site').value===p.frSource.host)&&
+    (!$('etat').value||$('etat').value===conditionOf(p))&&
+    strip([p.name,p.category,p.pickup,p.city,storeName(p),p.frSource.host].join(' ')).includes(q)&&
+    (f!=='new'||p.seen>db.date));
   for(const btn of document.querySelectorAll('[data-market]')){
     const key=btn.dataset.market;
     btn.setAttribute('aria-pressed',String(market===key));
@@ -141,29 +156,47 @@ function render(){
   }
   const eligible=subset.filter(p=>qualifies(p,c,market));
   const hits=eligible.filter(p=>qualifies(p,c,market,true)).length;
+  $('targetOnly').textContent='France ≥ '+num(c.frGoal)+' € ou Maroc ≥ '+num(c.goal)+' €';
+  $('targetOnly').setAttribute('aria-pressed',String(market==='best'&&f==='goal'));
+  $('allSites').textContent='Toutes les offres ('+products.filter(p=>qualifies(calc(p,c,today,'any'),c,'best')).length+')';
+  $('allSites').setAttribute('aria-pressed',String(market==='best'&&f==='all'&&!q&&!$('cat').value&&!$('site').value&&!$('etat').value&&zone==='any'));
   $('frOnly').textContent='France ≥ '+euro(c.frGoal);
   $('bothOnly').textContent='Gains positifs dans les deux pays';
   for(const [id,key,sel] of [['frOnly','fr','goal'],['bothOnly','both','all'],['twoGoals','both','goal']]){
     $(id).setAttribute('aria-pressed',String(market===key&&f===sel));
   }
   $('summary').textContent='Budget '+euro(c.budget)+' · France ≥ '+euro(c.frGoal)+' · Maroc ≥ '+euro(c.goal);
-  $('alert').textContent=(market==='both'?'Gain positif exigé dans les deux pays, avec droits au Maroc. ':'Seul le marché sélectionné doit être bénéficiaire. ')+
-    (c.vat===0?'TVA et taxes marocaines non chiffrées. ':'')+'Estimations sans acheteur garanti. '+(zone!=='livraison'&&!c.trip?'Trajet de retrait à ajouter.':'Vérifie le montant final.');
+  $('alert').textContent=(market==='best'?'Gain estimé en France ou au Maroc avec droits simulés. Une perte reste possible dans l’autre pays. ':market==='both'?'Gain positif exigé dans les deux pays, avec droits au Maroc. ':'Seul le marché sélectionné doit être bénéficiaire. ')+
+    (c.vat===0?'TVA et autres taxes marocaines non chiffrées. ':'')+'Estimations sans acheteur garanti. '+(zone!=='livraison'&&!c.trip?'Trajet de retrait à ajouter.':'Vérifie le montant final.');
   visible=eligible.filter(p=>f!=='goal'||qualifies(p,c,market,true));
   const mode=$('sort').value;
-  const score={local:p=>p.pickup?1000000-p.distanceKm:byMarket[market](p),ready:byMarket[market],frNet:p=>p.frNet,frSale:p=>p.frSale,margin:p=>p.net,free:p=>p.noDuty,buy:p=>-p.buy}[mode];
+  const score={variety:byMarket[market],local:p=>p.pickup?1000000-p.distanceKm:byMarket[market](p),ready:byMarket[market],frNet:p=>p.frNet,frSale:p=>p.frSale,margin:p=>p.net,free:p=>p.noDuty,buy:p=>-p.buy}[mode];
   visible.sort((a,b)=>mode==='name'?a.name.localeCompare(b.name,'fr'):mode==='recent'?b.seen.localeCompare(a.seen):
     (score(b)??-Infinity)-(score(a)??-Infinity)||a.buy-b.buy);
-  $('found').textContent=visible.length+' résultat'+(visible.length===1?'':'s')+' · '+hits+' sur '+eligible.length+' à l’objectif'+(f==='all'?' · petits gains inclus':'');
-  $('hint').textContent='Cible = achat maximal, frais inclus. Clique sur le modèle pour simuler un autre prix.';
+  if(mode==='variety'){
+    const counts=new Map();
+    visible=visible.map(p=>{
+      const key=modelOf(p),rank=counts.get(key)||0;
+      counts.set(key,rank+1);
+      return {p,rank,goal:qualifies(p,c,market,true)};
+    }).sort((a,b)=>a.rank-b.rank||Number(b.goal)-Number(a.goal)).map(x=>x.p);
+  }
+  const count=(n,label)=>n+' '+label+(n>1?'s':'');
+  $('found').textContent=[count(visible.length,'offre'),count(new Set(visible.map(modelOf)).size,'modèle'),count(new Set(visible.map(p=>p.frSource.host)).size,'site'),hits+' à l’objectif'].join(' · ');
+  $('hint').textContent='Cible = achat maximal pour atteindre l’objectif. Clique sur le modèle pour simuler.';
   $('empty').hidden=!!visible.length;$('export').disabled=!visible.length;$('rows').replaceChildren();
   for(const p of visible){
     const tr=el('tr',null,'row'),name=el('td'),btn=el('button',p.name,'text');
-    btn.type='button';const direct=link('Voir l’annonce ↗',p.frSource.url);
+    btn.type='button';const direct=link(storeName(p)+' ↗',p.frSource.url);
     direct.className='listing';direct.onclick=e=>e.stopPropagation();
     const line=el('div',null,'product-line'),description=el('div');
     line.append(productIcon(p),description);name.append(line);
-    description.append(btn,el('small',p.listed?'Publiée le '+date(p.listed):p.category+' · '+p.condition),direct);
+    direct.setAttribute('aria-label','Voir '+p.name+' sur '+storeName(p));
+    const meta=el('div',null,'listing-meta');
+    meta.append(el('span',conditionOf(p)==='occasion'?'Occasion':p.condition==='Neuf annoncé'?'Neuf':p.condition,'state '+conditionOf(p)),direct);
+    const where=[positive(p.frNet)?'France':'',positive(p.net)?'Maroc':market==='free'&&positive(p.noDuty)?'Maroc sans droits':''].filter(Boolean).join(' + ');
+    description.append(btn,meta,el('small','Gain estimé · '+where,'dest'));
+    if(p.listed)description.append(el('small','Publiée le '+date(p.listed)));
     if(p.caution)description.append(el('small',p.caution,'local'));
     const cell=(label,v,cls)=>{const n=el('td',v,cls);n.dataset.label=label;return n};
     const price=cell('Achat FR',euro(p.buy));
@@ -171,7 +204,7 @@ function render(){
     if(p.pickup)price.append(el('small',p.pickup+' · ≈ '+num(p.distanceKm)+' km','local'));
     else price.append(el('small',(p.city?p.city+' · ':'')+(p.shipping?'Port dès '+euro(p.shipping):'Port offert')));
     if(p.pickup&&p.delivery)price.append(el('small','Envoi aussi disponible'));
-    const ceiling={both:Math.min(p.target,p.frTarget??0),fr:p.frTarget,ma:p.target,free:p.freeTarget}[market];
+    const ceiling={best:bestOf(p.target,p.frTarget),both:Math.min(p.target,p.frTarget??0),fr:p.frTarget,ma:p.target,free:p.freeTarget}[market];
     price.append(el('small','Cible ≤ '+cap(ceiling),'ceiling'));
     if(p.listed&&ceiling>0&&p.buy>ceiling){
       const maxPrice=p.pickup?ceiling-p.trip-p.buyerFee:(ceiling-p.shipping-.70)/1.05;
@@ -207,6 +240,7 @@ function openProduct(p,c){
     const x=p.offer;
     box.append(link((x.kind==='reprise'?'Reprise conditionnelle':'Repère de marché')+' · '+euro(x.value)+' ↗',x.url),
       el('small','Relevé le '+date(x.seen)+' · '+(x.kind==='reprise'?'Sous réserve du contrôle par le repreneur.':'Décote de '+num(c.frCut)+' % appliquée avant revente.')));
+    if(x.kind==='annonce'&&p.frLimit>0&&p.frLimit<x.value)box.append(el('small','Prix plafonné à '+euro(p.frLimit)+' avant décote, compte tenu de l’offre moins chère.'));
     if(x.note)box.append(el('p',x.note));
   }else box.append(el('p','Aucun prix français récent et comparable. Tu peux tester une offre dans le simulateur.'));
   if(p.checks?.length){
@@ -251,10 +285,10 @@ function tab(){const page=['produits','avantages','tendances'].includes(location
 function csv(name,lines){const q=v=>{let s=typeof v==='number'?v.toFixed(2).replace('.',','):String(v??'');if(typeof v==='string'&&/^\s*[=@+\-]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'};let u=URL.createObjectURL(new Blob(['\ufeff'+lines.map(r=>r.map(q).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'}));let a=el('a');a.href=u;a.download=name+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),1500)}
 $('export').onclick=()=>{
   const c=config();
-  const title={both:'Deux pays',fr:'France',ma:'Maroc avec droits',free:'Maroc sans droits'}[market];
+  const title={best:'France ou Maroc avec droits',both:'Deux pays',fr:'France',ma:'Maroc avec droits',free:'Maroc sans droits'}[market];
   csv('AvantageMax-produits',[
-    ['Marché','Modèle','État','Date','Prix FR EUR','Port connu EUR','Frais achat EUR','Achat total EUR','Retrait local','Repère FR EUR','Type FR','Date FR','Décote FR %','Vente FR EUR','Frais FR EUR','Gain FR EUR','Achat max FR EUR','Repère MA DH','Limite MA DH','Vente MA DH','Change','Décote MA %','Frais MA EUR','Droits de douane EUR','TVA et taxes saisies EUR','Gain avec droits EUR','Gain sans droits EUR','Objectif FR EUR','Objectif MA EUR','Plafond avec droits EUR','Plafond sans droits EUR','Note','Source achat','Source MA','Source revente FR','Réserve FR','Lieu','Distance approximative km','Date annonce','Envoi possible','Trajet EUR','Vigilance'],
-    ...visible.map(p=>[title,p.name,p.condition,p.seen,p.fr,p.shipping,p.buyerFee||0,p.buy,p.pickup,p.offer?.value,p.offer?.kind,p.offer?.seen,p.offer?.kind==='annonce'?c.frCut:null,p.frSale,c.frFees,p.frNet,p.frTarget>0?p.frTarget:null,p.ma,p.maLimit,p.saleDH,c.rate,c.cut,c.fees,c.tax,c.vat,cents(p.net),cents(p.noDuty),c.frGoal,c.goal,p.target>0?p.target:null,p.freeTarget>0?p.freeTarget:null,p.note,p.frSource.url,p.maSource.url,p.offer?.url,p.offer?.note,p.city,p.distanceKm,p.listed,p.delivery?'Oui':'Non',p.trip,p.caution])
+    ['Marché','Modèle','État','Date','Prix FR EUR','Port connu EUR','Frais achat EUR','Achat total EUR','Retrait local','Repère FR EUR','Type FR','Date FR','Décote FR %','Vente FR EUR','Frais FR EUR','Gain FR EUR','Achat max FR EUR','Repère MA DH','Limite MA DH','Vente MA DH','Change','Décote MA %','Frais MA EUR','Droits de douane EUR','TVA et taxes saisies EUR','Gain avec droits EUR','Gain sans droits EUR','Objectif FR EUR','Objectif MA EUR','Plafond avec droits EUR','Plafond sans droits EUR','Note','Source achat','Source MA','Source revente FR','Réserve FR','Lieu','Distance approximative km','Date annonce','Envoi possible','Trajet EUR','Vigilance','Site','Modèle regroupé','Plafond FR EUR'],
+    ...visible.map(p=>[title,p.name,p.condition,p.seen,p.fr,p.shipping,p.buyerFee||0,p.buy,p.pickup,p.offer?.value,p.offer?.kind,p.offer?.seen,p.offer?.kind==='annonce'?c.frCut:null,p.frSale,c.frFees,p.frNet,p.frTarget>0?p.frTarget:null,p.ma,p.maLimit,p.saleDH,c.rate,c.cut,c.fees,c.tax,c.vat,cents(p.net),cents(p.noDuty),c.frGoal,c.goal,p.target>0?p.target:null,p.freeTarget>0?p.freeTarget:null,p.note,p.frSource.url,p.maSource.url,p.offer?.url,p.offer?.note,p.city,p.distanceKm,p.listed,p.delivery?'Oui':'Non',p.trip,p.caution,p.frSource.host,modelOf(p),p.frLimit])
   ]);
 };
 $('aexport').onclick=()=>csv('AvantageMax-etudiants',[['Nom','Catégorie','Tarif','Unité','Public','Conditions','Réserve','Date du relevé','Source'],...shown.map(p=>[p.nom,p.categorie,p.prix,p.unite,p.eligibilite,p.conditions,p.probleme_connu,p.date_controle,p.source])]);
@@ -270,24 +304,37 @@ products=merge(db.products,updates);perks=merge(initial,Array.isArray(feed.avant
 lastUpdate=feed.checked||db.date;$('date').textContent='Dernière recherche du '+date(lastUpdate)+' · Liens directs · Frais connus inclus';
 $('ainfo').textContent=perks.length+' offres distinctes · un doublon du catalogue initial retiré';
 defaults.rate=feed.rate>0&&Number.isFinite(feed.rate)?feed.rate:db.rate;$('rate').value=defaults.rate;$('exchange').href=url(feed.rateUrl)||db.rateUrl;
-options('cat',products.filter(p=>directSource(p,parisDay())).map(p=>p.category));options('acat',perks.map(p=>p.categorie));
+const live=products.filter(p=>directSource(p,parisDay())&&calc(p,config()).state==='À étudier');
+options('cat',live.map(p=>p.category));
+const sites=new Map(live.map(p=>[p.frSource.host,storeName(p)]));
+for(const [host,label] of [...sites].sort((a,b)=>a[1].localeCompare(b[1],'fr')))$('site').add(new Option(label,host));options('acat',perks.map(p=>p.categorie));
 const t=db.trends;$('period').textContent='Google Trends via Apify · '+t.period;$('trendslink').href=t.url;
 for(const s of t.stats.slice().sort((a,b)=>b.avg-a.avg)){let n=el('div',null,'barrow'),track=el('div',null,'track'),b=el('div',null,'bar');b.style.width=s.avg+'%';track.append(b);n.append(el('span',s.term),track,el('b',num(s.avg)),el('small',s.days+' / '+t.total+' jours de données'));$('bars').append(n)}
-for(const id of [...Object.keys(defaults),'q','cat','sort'])$(id).addEventListener('input',render);
+for(const id of [...Object.keys(defaults),'q'])$(id).addEventListener('input',render);
 for(const id of Object.keys(defaults))$(id).addEventListener('change',()=>{$(id).value=config()[id];render()});
 for(const id of ['aq','acat','cost'])$(id).addEventListener('input',renderPerks);
 const params=new URLSearchParams(location.search),view=params.get('selection'),key=params.get('marche');
-market=Object.hasOwn(byMarket,key)?key:({resale:'fr',goal:'both',freeGoal:'free',fr:'fr',both:'both'}[view]||'both');
-if(!Object.hasOwn(byMarket,market))market='both';
+market=Object.hasOwn(byMarket,key)?key:({resale:'fr',goal:'best',freeGoal:'free',fr:'fr',both:'both'}[view]||'best');
+if(!Object.hasOwn(byMarket,market))market='best';
 const zone=params.get('zone');
 $('zone').value=view==='shipped'?'livraison':['local','livraison'].includes(zone)?zone:'any';
-$('filter').value=['new','used','all'].includes(view)?view:['goal','freeGoal'].includes(view)?'goal':'all';
-for(const [id,m,f] of [['frOnly','fr','goal'],['bothOnly','both','all'],['twoGoals','both','goal']]){
+$('filter').value=['new','all'].includes(view)?view:['goal','freeGoal'].includes(view)?'goal':'all';
+for(const id of ['site','etat','sort','cat']){
+  const value=id==='etat'&&view==='used'?'occasion':params.get(id);
+  if([...$(id).options].some(opt=>opt.value===value))$(id).value=value;
+}
+for(const [id,m,f] of [['targetOnly','best','goal'],['frOnly','fr','goal'],['bothOnly','both','all'],['twoGoals','both','goal']]){
   $(id).onclick=()=>{$('filter').value=f;choose(m)};
 }
-for(const id of ['filter','zone'])$(id).addEventListener('input',updateView);
+for(const id of ['filter','zone','etat','site','cat','sort'])$(id).addEventListener('input',updateView);
 for(const btn of document.querySelectorAll('[data-market]'))btn.onclick=()=>choose(btn.dataset.market);
-$('clear').onclick=()=>{$('filter').value='all';$('zone').value='any';$('cat').value='';$('q').value='';updateView()};
+function clearFilters(){
+  $('filter').value='all';$('zone').value='any';$('sort').value='variety';
+  for(const k of ['cat','q','site','etat'])$(k).value='';
+  updateView();
+}
+$('clear').onclick=clearFilters;
+$('allSites').onclick=()=>{market='best';clearFilters()};
 window.addEventListener('focus',render);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});
 render();renderPerks();$('loading').hidden=true;tab();window.addEventListener('hashchange',tab)

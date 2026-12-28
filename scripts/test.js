@@ -98,7 +98,7 @@ for(const zone of ['local','livraison','any']){
  for(const k of Object.keys(byMarket)){
   const valid=list.filter(p=>qualifies(p,c,k,true));
   assert(valid.every(p=>p.frSource.direct && (zone==='local'?p.distanceKm<=30:zone==='livraison'?p.delivery&&!p.pickup:true)));
-  assert(valid.every(p=> k==='both'? p.frNet>=20&&p.net>=30-1e-8:byMarket[k](p)>=(k==='fr'?20:30)-1e-8));
+  assert(valid.every(p=> k==='best'?p.frNet>=20||p.net>=30-1e-8:k==='both'? p.frNet>=20&&p.net>=30-1e-8:byMarket[k](p)>=(k==='fr'?20:30)-1e-8));
   console.log(zone,k,'objectifs',valid.map(p=>p.id));
  }
 }
@@ -110,3 +110,19 @@ for (const p of catalogue) assert(iconApi.art[iconApi.iconKind(p)]?.[3]?.length>
 for (const [name,kind] of [['PS4','ps'],['Sony WH-1000XM4','headphones'],['Switch OLED','handheld'],['Galaxy Watch6','watch'],['DJI Mic 2','mic']]){
   assert.equal(iconApi.iconKind({name,category:'Audio'}),kind);
 }
+
+// Une marge sans droits ne suffit pas pour le mode mixte.
+assert(!qualifies({...x,frNet:null,net:-1,noDuty:19},c,'best'));
+assert(qualifies({...x,frNet:null,net:30},c,'best',true));
+assert(qualifies({...x,frNet:20,net:0},c,'best',true));
+assert(!qualifies({...x,frNet:19.99,net:29.99},c,'best',true));
+assert.equal(calc({...lot,frLimit:110},c,today).frSale,93.50);
+assert.equal(calc({...lot,frLimit:110,frMarket:null,resale:comparable},c,today).frSale,200);
+const active=prices.filter(p=>qualifies(p,c,'best'));
+for(const p of prices)for(const only of [true,false]){
+  assert.equal(qualifies(p,c,'best',only),qualifies(p,c,'fr',only)||qualifies(p,c,'ma',only));
+}
+assert.equal(new Set(active.map(p=>p.frSource.url)).size,active.length);
+const {conditionOf,modelOf}=vm.runInNewContext(src+'\n({conditionOf,modelOf})',{URL});
+assert(active.every(p=>conditionOf(p)!=='autre'&&modelOf(p)));
+console.log(active.length,'offres',new Set(active.map(modelOf)).size,'modèles',new Set(active.map(p=>p.frSource.host)).size,'sites');

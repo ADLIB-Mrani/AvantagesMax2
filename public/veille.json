@@ -101,21 +101,22 @@
       "condition": "Neuf annoncé",
       "fr": 269.99,
       "ma": 4300,
-      "shipping": 0,
+      "shipping": 4.99,
       "frSource": {
         "url": "https://www.cdiscount.com/photo-numerique/camescope-numerique/camera-sport-insta360-x4-noir/f-1120223-ins1713590563663.html",
         "host": "cdiscount.com",
-        "age": "today",
-        "stock": "YRWEX · panier disponible, livraison hors abonnement à vérifier"
+        "age": "yesterday",
+        "stock": "YRWEX · panier proposé, expédition par Cdiscount",
+        "direct": true
       },
       "maSource": {
         "url": "https://cam7.ma/produit/insta360-x4-standard-bundle-camera-daction-360-8k-414",
         "host": "cam7.ma",
-        "age": "today",
-        "stock": "4 unités annoncées"
+        "age": "2 weeks ago",
+        "stock": "4 unités annoncées en magasin au moment de l’indexation."
       },
       "resale": null,
-      "note": "La caméra noire et les objectifs visibles sur les photos des catalogues concordent. Les 43 avis (4,6/5) portent sur le produit, pas sur YRWEX. Vérifier la facture, la garantie, le pack et le port sans abonnement. Une ancienne offre à 3 990 DH ramènerait le gain sans droits à 26,10 € avec les hypothèses initiales.",
+      "note": "Tarif Colissimo non abonné de 4,99 € pour un petit colis expédié par Cdiscount. Valider le port, la facture et la garantie au panier. Les avis produit ne valident pas le vendeur. Ancien tarif marocain à 3 990 DH retenu comme plafond prudent.",
       "state": "À étudier",
       "batch": "extension-1",
       "seen": "2026-12-28",
@@ -131,14 +132,23 @@
         {
           "label": "Ancienne offre à 3 990 DH · disponibilité inconnue",
           "url": "https://artgaming.ma/produit/camera-insta360-x4-360-8k-maroc/"
+        },
+        {
+          "label": "Livraison Cdiscount sans abonnement · Colissimo",
+          "url": "https://www.cdiscount.com/shipping/shippinginfo.html?shippingPartnerOrigin=FP"
         }
       ],
       "frMarket": {
-        "value": 249.99,
-        "url": "https://www.leboncoin.fr/ck/photo_audio_video/camera-sport-360",
+        "value": 266.99,
+        "url": "https://www.idealo.fr/prix/204161483/insta360-x4-standard-bundle.html",
         "seen": "2026-12-28",
-        "note": "Caméra X4 8K annoncée en très bon état. Le détail des accessoires peut varier."
-      }
+        "note": "Prix de départ du pack standard sur Idealo hors livraison et avant décote."
+      },
+      "delivery": true,
+      "buyerFee": 0,
+      "maLimit": 3990,
+      "validUntil": "2026-12-30",
+      "caution": "Marge très faible · vendeur tiers"
     },
     {
       "id": 45,
@@ -533,7 +543,8 @@
       "maLimit": 1400,
       "pickup": "Tramoyes",
       "distanceKm": 17,
-      "pickupFee": 1.99
+      "pickupFee": 1.99,
+      "model": "Sony PlayStation 4"
     },
     {
       "id": 74,
@@ -585,7 +596,8 @@
       "maLimit": 1400,
       "pickup": "Villeurbanne",
       "distanceKm": 4,
-      "pickupFee": 1.99
+      "pickupFee": 1.99,
+      "model": "Sony PlayStation 4"
     },
     {
       "id": 75,
@@ -693,7 +705,8 @@
           "url": "https://assistance.leboncoin.info/hc/fr/articles/360000036020-Acheteur-combien-co%C3%BBte-la-Transaction-s%C3%A9curis%C3%A9e"
         }
       ],
-      "maLimit": 1700
+      "maLimit": 1700,
+      "model": "Sony WH-1000XM4"
     },
     {
       "id": 77,
@@ -746,7 +759,8 @@
           "url": "https://assistance.leboncoin.info/hc/fr/articles/360000036020-Acheteur-combien-co%C3%BBte-la-Transaction-s%C3%A9curis%C3%A9e"
         }
       ],
-      "maLimit": 1700
+      "maLimit": 1700,
+      "model": "Sony WH-1000XM4"
     },
     {
       "id": 78,
@@ -844,7 +858,8 @@
           "url": "https://assistance.leboncoin.info/hc/fr/articles/360000036020-Acheteur-combien-co%C3%BBte-la-Transaction-s%C3%A9curis%C3%A9e"
         }
       ],
-      "maLimit": 1700
+      "maLimit": 1700,
+      "model": "Sony WH-1000XM4"
     },
     {
       "id": 80,
@@ -897,7 +912,1063 @@
           "url": "https://assistance.leboncoin.info/hc/fr/articles/360000036020-Acheteur-combien-co%C3%BBte-la-Transaction-s%C3%A9curis%C3%A9e"
         }
       ],
-      "maLimit": 1700
+      "maLimit": 1700,
+      "model": "Sony WH-1000XM4"
+    },
+    {
+      "id": 81,
+      "model": "RØDE Wireless PRO",
+      "name": "RØDE Wireless PRO",
+      "category": "Microphones",
+      "condition": "Neuf annoncé",
+      "fr": 232.7,
+      "ma": 3999,
+      "shipping": 0,
+      "delivery": true,
+      "buyerFee": 0,
+      "frSource": {
+        "url": "https://www.photospecialist.fr/products/rode-wireless-pro",
+        "host": "photospecialist.fr",
+        "age": "today",
+        "stock": "En stock. Livraison offerte dès 100 €.",
+        "direct": true
+      },
+      "maSource": {
+        "url": "https://camtag.ma/shop/rode-wireless-pro/",
+        "host": "camtag.ma",
+        "age": "3 weeks ago",
+        "stock": "Camtag · en stock sur la page indexée il y a trois semaines."
+      },
+      "seen": "2026-12-28",
+      "validUntil": "2026-12-31",
+      "state": "À étudier",
+      "note": "Kit sans fil à deux émetteurs et un récepteur. Contrôler le coffret de charge, les deux Lavalier II, les câbles et la facture. Repère marocain neuf à revalider avant achat.",
+      "checks": [
+        {
+          "label": "Autre vendeur marocain · PhotoLand",
+          "url": "https://photoland.ma/product/rode-wireless-pro-systeme-micro-sans-fil-2-tx-avec-enregistrement-32-bits/"
+        },
+        {
+          "label": "Comparer le kit sur NextLevelPC",
+          "url": "https://nextlevelpc.ma/son/94147-rode-wireless-pro.html"
+        }
+      ],
+      "frMarket": {
+        "value": 239,
+        "url": "https://www.sonovente.com/rode-wireless-pro-p90872.html",
+        "seen": "2026-12-28",
+        "note": "Prix public comparable avant décote, sans promesse de reprise."
+      },
+      "frLimit": 232.7,
+      "caution": "Repère MA à reconfirmer"
+    },
+    {
+      "id": 82,
+      "model": "RØDE Wireless PRO",
+      "name": "RØDE Wireless PRO",
+      "category": "Microphones",
+      "condition": "Neuf annoncé",
+      "fr": 239,
+      "ma": 3999,
+      "shipping": 0,
+      "delivery": true,
+      "buyerFee": 0,
+      "frSource": {
+        "url": "https://woodbrass.com/products/rode-wireless-pro-383751",
+        "host": "woodbrass.com",
+        "age": "today",
+        "stock": "En stock sur Internet. Port offert en relais.",
+        "direct": true
+      },
+      "maSource": {
+        "url": "https://camtag.ma/shop/rode-wireless-pro/",
+        "host": "camtag.ma",
+        "age": "3 weeks ago",
+        "stock": "Camtag · en stock sur la page indexée il y a trois semaines."
+      },
+      "seen": "2026-12-28",
+      "validUntil": "2026-12-31",
+      "state": "À étudier",
+      "note": "Kit sans fil à deux émetteurs et un récepteur. Contrôler le coffret de charge, les deux Lavalier II, les câbles et la facture. Repère marocain neuf à revalider avant achat.",
+      "checks": [
+        {
+          "label": "Autre vendeur marocain · PhotoLand",
+          "url": "https://photoland.ma/product/rode-wireless-pro-systeme-micro-sans-fil-2-tx-avec-enregistrement-32-bits/"
+        },
+        {
+          "label": "Comparer le kit sur NextLevelPC",
+          "url": "https://nextlevelpc.ma/son/94147-rode-wireless-pro.html"
+        },
+        {
+          "label": "Woodbrass · relais offert dès 69 € en métropole",
+          "url": "https://woodbrass.com/policies/shipping-policy"
+        }
+      ],
+      "frMarket": {
+        "value": 232.7,
+        "url": "https://www.photospecialist.fr/products/rode-wireless-pro",
+        "seen": "2026-12-28",
+        "note": "Prix public comparable avant décote, sans promesse de reprise."
+      },
+      "caution": "Repère MA à reconfirmer"
+    },
+    {
+      "id": 83,
+      "model": "RØDE Wireless PRO",
+      "name": "RØDE Wireless PRO",
+      "category": "Microphones",
+      "condition": "Neuf annoncé",
+      "fr": 239,
+      "ma": 3999,
+      "shipping": 0,
+      "delivery": true,
+      "buyerFee": 0,
+      "frSource": {
+        "url": "https://www.sonovente.com/rode-wireless-pro-p90872.html",
+        "host": "sonovente.com",
+        "age": "today",
+        "stock": "En stock au dernier relevé. Livraison standard annoncée offerte à confirmer au panier.",
+        "direct": true
+      },
+      "maSource": {
+        "url": "https://camtag.ma/shop/rode-wireless-pro/",
+        "host": "camtag.ma",
+        "age": "3 weeks ago",
+        "stock": "Camtag · en stock sur la page indexée il y a trois semaines."
+      },
+      "seen": "2026-12-28",
+      "validUntil": "2026-12-31",
+      "state": "À étudier",
+      "note": "Kit sans fil à deux émetteurs et un récepteur. Contrôler le coffret de charge, les deux Lavalier II, les câbles et la facture. Repère marocain neuf à revalider avant achat.",
+      "checks": [
+        {
+          "label": "Autre vendeur marocain · PhotoLand",
+          "url": "https://photoland.ma/product/rode-wireless-pro-systeme-micro-sans-fil-2-tx-avec-enregistrement-32-bits/"
+        },
+        {
+          "label": "Comparer le kit sur NextLevelPC",
+          "url": "https://nextlevelpc.ma/son/94147-rode-wireless-pro.html"
+        }
+      ],
+      "frMarket": {
+        "value": 232.7,
+        "url": "https://www.photospecialist.fr/products/rode-wireless-pro",
+        "seen": "2026-12-28",
+        "note": "Prix public comparable avant décote, sans promesse de reprise."
+      },
+      "caution": "Repère MA à reconfirmer"
+    },
+    {
+      "id": 84,
+      "model": "RØDE Wireless PRO",
+      "name": "RØDE Wireless PRO",
+      "category": "Microphones",
+      "condition": "Neuf annoncé",
+      "fr": 256,
+      "ma": 3999,
+      "shipping": 0,
+      "delivery": true,
+      "buyerFee": 0,
+      "frSource": {
+        "url": "https://www.stars-music.fr/rode-wireless-pro_202118.html",
+        "host": "stars-music.fr",
+        "age": "last week",
+        "stock": "Stock Internet et livraison gratuite annoncée.",
+        "direct": true
+      },
+      "maSource": {
+        "url": "https://camtag.ma/shop/rode-wireless-pro/",
+        "host": "camtag.ma",
+        "age": "3 weeks ago",
+        "stock": "Camtag · en stock sur la page indexée il y a trois semaines."
+      },
+      "seen": "2026-12-28",
+      "validUntil": "2026-12-31",
+      "state": "À étudier",
+      "note": "Kit sans fil à deux émetteurs et un récepteur. Contrôler le coffret de charge, les deux Lavalier II, les câbles et la facture. Repère marocain neuf à revalider avant achat.",
+      "checks": [
+        {
+          "label": "Autre vendeur marocain · PhotoLand",
+          "url": "https://photoland.ma/product/rode-wireless-pro-systeme-micro-sans-fil-2-tx-avec-enregistrement-32-bits/"
+        },
+        {
+          "label": "Comparer le kit sur NextLevelPC",
+          "url": "https://nextlevelpc.ma/son/94147-rode-wireless-pro.html"
+        }
+      ],
+      "frMarket": {
+        "value": 232.7,
+        "url": "https://www.photospecialist.fr/products/rode-wireless-pro",
+        "seen": "2026-12-28",
+        "note": "Prix public comparable avant décote, sans promesse de reprise."
+      },
+      "caution": "Repère MA à reconfirmer"
+    },
+    {
+      "id": 85,
+      "model": "RØDE Wireless PRO",
+      "name": "RØDE Wireless PRO",
+      "category": "Microphones",
+      "condition": "Neuf annoncé",
+      "fr": 269.99,
+      "ma": 3999,
+      "shipping": 0,
+      "delivery": true,
+      "buyerFee": 0,
+      "frSource": {
+        "url": "https://digistore.fr/rode-wireless-pro/",
+        "host": "digistore.fr",
+        "age": "last week",
+        "stock": "Disponibilité annoncée sous 48 h ouvrées. Port offert dès 69 €. Refuser tout coût supplémentaire non prévu.",
+        "direct": true
+      },
+      "maSource": {
+        "url": "https://camtag.ma/shop/rode-wireless-pro/",
+        "host": "camtag.ma",
+        "age": "3 weeks ago",
+        "stock": "Camtag · en stock sur la page indexée il y a trois semaines."
+      },
+      "seen": "2026-12-28",
+      "validUntil": "2026-12-31",
+      "state": "À étudier",
+      "note": "Kit sans fil à deux émetteurs et un récepteur. Contrôler le coffret de charge, les deux Lavalier II, les câbles et la facture. Repère marocain neuf à revalider avant achat. Tarif français annoncé en euros TTC. Vérifier le stock et le délai, la date de livraison indexée est passée.",
+      "checks": [
+        {
+          "label": "Autre vendeur marocain · PhotoLand",
+          "url": "https://photoland.ma/product/rode-wireless-pro-systeme-micro-sans-fil-2-tx-avec-enregistrement-32-bits/"
+        },
+        {
+          "label": "Comparer le kit sur NextLevelPC",
+          "url": "https://nextlevelpc.ma/son/94147-rode-wireless-pro.html"
+        },
+        {
+          "label": "Conditions de livraison Digistore",
+          "url": "https://digistore.fr/modes-expedition/"
+        }
+      ],
+      "frMarket": {
+        "value": 232.7,
+        "url": "https://www.photospecialist.fr/products/rode-wireless-pro",
+        "seen": "2026-12-28",
+        "note": "Prix public comparable avant décote, sans promesse de reprise."
+      },
+      "caution": "Repère MA à reconfirmer"
+    },
+    {
+      "id": 86,
+      "model": "RØDE Wireless GO Gen 3",
+      "name": "RØDE Wireless GO Gen 3 · noir",
+      "category": "Microphones",
+      "condition": "Neuf annoncé",
+      "fr": 155,
+      "ma": 3199,
+      "shipping": 0,
+      "delivery": true,
+      "buyerFee": 0,
+      "frSource": {
+        "url": "https://www.sonovente.com/rode-wirelessgo-gen3-p101597.html",
+        "host": "sonovente.com",
+        "age": "3 days ago",
+        "stock": "En stock au dernier relevé. Livraison standard annoncée offerte à confirmer au panier.",
+        "direct": true
+      },
+      "maSource": {
+        "url": "https://nextlevelpc.ma/microphones-sans-fil/94146-rode-wireless-go-iii.html",
+        "host": "nextlevelpc.ma",
+        "age": "today",
+        "stock": "NextLevelPC · en stock sur la fiche du coloris."
+      },
+      "seen": "2026-12-28",
+      "validUntil": "2026-12-31",
+      "state": "À étudier",
+      "note": "Version III à deux émetteurs, à distinguer du GO II et du Wireless Micro. Le coloris vert à 2 999 DH sert de plafond avant décote. Vérifier que les deux émetteurs et les câbles sont inclus.",
+      "checks": [
+        {
+          "label": "Coloris vert à 2 999 DH · Camera Lens",
+          "url": "https://cameralens.ma/products/rode-wireless-go-gen-3-2-person-compact-digital-wireless-microphone?variant=51455516344385"
+        }
+      ],
+      "frMarket": {
+        "value": 158,
+        "url": "https://woodbrass.com/products/rode-wireless-go-gen3-403875",
+        "seen": "2026-12-28",
+        "note": "Autre offre française du GO III noir. Le coloris peut différer. Aucun supplément pour la couleur."
+      },
+      "frLimit": 155,
+      "maLimit": 2999
+    },
+    {
+      "id": 87,
+      "model": "RØDE Wireless GO Gen 3",
+      "name": "RØDE Wireless GO Gen 3 · noir",
+      "category": "Microphones",
+      "condition": "Neuf annoncé",
+      "fr": 158,
+      "ma": 3199,
+      "shipping": 0,
+      "delivery": true,
+      "buyerFee": 0,
+      "frSource": {
+        "url": "https://woodbrass.com/products/rode-wireless-go-gen3-403875",
+        "host": "woodbrass.com",
+        "age": "2 weeks ago",
+        "stock": "Stock fournisseur seulement. Vérifier le délai réel et la disponibilité avant de payer.",
+        "direct": true
+      },
+      "maSource": {
+        "url": "https://nextlevelpc.ma/microphones-sans-fil/94146-rode-wireless-go-iii.html",
+        "host": "nextlevelpc.ma",
+        "age": "today",
+        "stock": "NextLevelPC · en stock sur la fiche du coloris."
+      },
+      "seen": "2026-12-28",
+      "validUntil": "2026-12-29",
+      "state": "À étudier",
+      "note": "Version III à deux émetteurs, à distinguer du GO II et du Wireless Micro. Le coloris vert à 2 999 DH sert de plafond avant décote. Vérifier que les deux émetteurs et les câbles sont inclus.",
+      "checks": [
+        {
+          "label": "Coloris vert à 2 999 DH · Camera Lens",
+          "url": "https://cameralens.ma/products/rode-wireless-go-gen-3-2-person-compact-digital-wireless-microphone?variant=51455516344385"
+        },
+        {
+          "label": "Woodbrass · relais offert dès 69 € en métropole",
+          "url": "https://woodbrass.com/policies/shipping-policy"
+        }
+      ],
+      "frMarket": {
+        "value": 155,
+        "url": "https://www.sonovente.com/rode-wirelessgo-gen3-p101597.html",
+        "seen": "2026-12-28",
+        "note": "Autre offre française du GO III noir. Le coloris peut différer. Aucun supplément pour la couleur."
+      },
+      "maLimit": 2999,
+      "caution": "Stock fournisseur · Prix indexé il y a 2 sem."
+    },
+    {
+      "id": 88,
+      "model": "RØDE Wireless GO Gen 3",
+      "name": "RØDE Wireless GO Gen 3 · blanc",
+      "category": "Microphones",
+      "condition": "Neuf annoncé",
+      "fr": 179.99,
+      "ma": 3199,
+      "shipping": 0,
+      "delivery": true,
+      "buyerFee": 0,
+      "frSource": {
+        "url": "https://digistore.fr/rode-wireless-go-iii-gen-3-blanc/",
+        "host": "digistore.fr",
+        "age": "today",
+        "stock": "Stock central. Port offert dès 69 € en France métropolitaine.",
+        "direct": true
+      },
+      "maSource": {
+        "url": "https://nextlevelpc.ma/microphones-sans-fil/97301-rode-wireless-go-iii-blanc.html",
+        "host": "nextlevelpc.ma",
+        "age": "today",
+        "stock": "NextLevelPC · en stock sur la fiche du coloris."
+      },
+      "seen": "2026-12-28",
+      "validUntil": "2026-12-31",
+      "state": "À étudier",
+      "note": "Version III à deux émetteurs, à distinguer du GO II et du Wireless Micro. Le coloris vert à 2 999 DH sert de plafond avant décote. Vérifier que les deux émetteurs et les câbles sont inclus.",
+      "checks": [
+        {
+          "label": "Coloris vert à 2 999 DH · Camera Lens",
+          "url": "https://cameralens.ma/products/rode-wireless-go-gen-3-2-person-compact-digital-wireless-microphone?variant=51455516344385"
+        },
+        {
+          "label": "Conditions de livraison Digistore",
+          "url": "https://digistore.fr/modes-expedition/"
+        }
+      ],
+      "frMarket": {
+        "value": 155,
+        "url": "https://www.sonovente.com/rode-wirelessgo-gen3-p101597.html",
+        "seen": "2026-12-28",
+        "note": "Autre offre française du GO III noir. Le coloris peut différer. Aucun supplément pour la couleur."
+      },
+      "maLimit": 2999
+    },
+    {
+      "id": 89,
+      "model": "RØDE Wireless GO Gen 3",
+      "name": "RØDE Wireless GO Gen 3 · noir",
+      "category": "Microphones",
+      "condition": "Neuf annoncé",
+      "fr": 199,
+      "ma": 3199,
+      "shipping": 0,
+      "delivery": true,
+      "buyerFee": 0,
+      "frSource": {
+        "url": "https://digistore.fr/rode-wireless-go-iii-gen-3-noir/",
+        "host": "digistore.fr",
+        "age": "2 weeks ago",
+        "stock": "Stock central annoncé sous 48 h ouvrées. Une variante était affichée à un prix plus bas, confirmer au panier.",
+        "direct": true
+      },
+      "maSource": {
+        "url": "https://nextlevelpc.ma/microphones-sans-fil/94146-rode-wireless-go-iii.html",
+        "host": "nextlevelpc.ma",
+        "age": "today",
+        "stock": "NextLevelPC · en stock sur la fiche du coloris."
+      },
+      "seen": "2026-12-28",
+      "validUntil": "2026-12-29",
+      "state": "À étudier",
+      "note": "Version III à deux émetteurs, à distinguer du GO II et du Wireless Micro. Le coloris vert à 2 999 DH sert de plafond avant décote. Vérifier que les deux émetteurs et les câbles sont inclus.",
+      "checks": [
+        {
+          "label": "Coloris vert à 2 999 DH · Camera Lens",
+          "url": "https://cameralens.ma/products/rode-wireless-go-gen-3-2-person-compact-digital-wireless-microphone?variant=51455516344385"
+        },
+        {
+          "label": "Conditions de livraison Digistore",
+          "url": "https://digistore.fr/modes-expedition/"
+        }
+      ],
+      "frMarket": {
+        "value": 155,
+        "url": "https://www.sonovente.com/rode-wirelessgo-gen3-p101597.html",
+        "seen": "2026-12-28",
+        "note": "Autre offre française du GO III noir. Le coloris peut différer. Aucun supplément pour la couleur."
+      },
+      "maLimit": 2999,
+      "caution": "Marge très faible · Prix indexé il y a 2 sem."
+    },
+    {
+      "id": 90,
+      "model": "RØDE VideoMic Pro+",
+      "name": "RØDE VideoMic Pro+",
+      "category": "Microphones",
+      "condition": "Neuf annoncé",
+      "fr": 235,
+      "ma": 3799,
+      "shipping": 0,
+      "delivery": true,
+      "buyerFee": 0,
+      "frSource": {
+        "url": "https://woodbrass.com/products/rode-videomic-pro-285614",
+        "host": "woodbrass.com",
+        "age": "2 weeks ago",
+        "stock": "En stock sur Internet à la date d’indexation.",
+        "direct": true
+      },
+      "maSource": {
+        "url": "https://kamerty.ma/produit/rode-videomic-pro-2/?wmc-currency=MAD",
+        "host": "kamerty.ma",
+        "age": "today",
+        "stock": "Kamerty · 4 en stock à l’indexation, référence neuve."
+      },
+      "seen": "2026-12-28",
+      "validUntil": "2026-12-29",
+      "state": "À étudier",
+      "note": "Version Pro+ avec batterie LB-1, différente du Pro Rycote. Le prix sur commande à 3 599 DH limite le calcul. Une remise en stock à meilleur prix peut annuler le gain.",
+      "checks": [
+        {
+          "label": "Prix Ezone sur commande · 3 599 DH",
+          "url": "https://ezone.ma/produit/rode-videomic-pro-prix-maroc"
+        },
+        {
+          "label": "Woodbrass · relais offert dès 69 € en métropole",
+          "url": "https://woodbrass.com/policies/shipping-policy"
+        }
+      ],
+      "frMarket": {
+        "value": 279,
+        "url": "https://www.sonovente.com/rode-videomic-pro-p64923.html",
+        "seen": "2026-12-28",
+        "note": "Prix public comparable avant décote, sans promesse de reprise."
+      },
+      "frLimit": 235,
+      "maLimit": 3599,
+      "caution": "Prix indexé il y a 2 sem."
+    },
+    {
+      "id": 91,
+      "model": "RØDE VideoMic Pro+",
+      "name": "RØDE VideoMic Pro+ · n° 3979224",
+      "category": "Microphones",
+      "condition": "Seconde main",
+      "fr": 136,
+      "ma": 3799,
+      "shipping": 10.95,
+      "delivery": true,
+      "buyerFee": 0,
+      "frSource": {
+        "url": "https://www.mpb.com/fr-fr/produit/rode-videomic-proplus/sku-3979224",
+        "host": "mpb.com",
+        "age": "today",
+        "stock": "Exemplaire 3979224 · excellent selon MPB, batterie LB-1 et garantie de 12 mois indiquées. Emballage d’origine absent. Câble non précisé.",
+        "direct": true
+      },
+      "maSource": {
+        "url": "https://kamerty.ma/produit/rode-videomic-pro-2/?wmc-currency=MAD",
+        "host": "kamerty.ma",
+        "age": "today",
+        "stock": "Kamerty · 4 en stock à l’indexation, référence neuve."
+      },
+      "seen": "2026-12-28",
+      "validUntil": "2026-12-30",
+      "state": "À étudier",
+      "note": "Remise affichée de 159 à 136 €. À 159 €, le gain simulé baisse de 23 €. Version Pro+ avec batterie LB-1, différente du Pro Rycote. Le prix sur commande à 3 599 DH limite le calcul. Une remise en stock à meilleur prix peut annuler le gain. Pas de transaction marocaine d’occasion vérifiée. Hypothèse de 75 % du prix neuf le plus bas, arrondie au dirham inférieur, puis décote habituelle. Vérifier bonnette, câble, batterie et photos de cet exemplaire.",
+      "checks": [
+        {
+          "label": "Prix Ezone sur commande · 3 599 DH",
+          "url": "https://ezone.ma/produit/rode-videomic-pro-prix-maroc"
+        },
+        {
+          "label": "DHL Standard vers la France · 10,95 €",
+          "url": "https://help.mpb.com/en/articles/852099-eu-delivery-options-and-shipping-information"
+        }
+      ],
+      "frMarket": {
+        "value": 159,
+        "url": "https://www.mpb.com/fr-fr/produit/rode-videomic-proplus/sku-4066000",
+        "seen": "2026-12-28",
+        "note": "Autre exemplaire MPB, même état annoncé, accessoires à comparer."
+      },
+      "frLimit": 136,
+      "maLimit": 2699,
+      "caution": "Occasion MA estimée sur le neuf −25 %"
+    },
+    {
+      "id": 92,
+      "model": "RØDE VideoMic Pro+",
+      "name": "RØDE VideoMic Pro+ · n° 4066000",
+      "category": "Microphones",
+      "condition": "Seconde main",
+      "fr": 159,
+      "ma": 3799,
+      "shipping": 10.95,
+      "delivery": true,
+      "buyerFee": 0,
+      "frSource": {
+        "url": "https://www.mpb.com/fr-fr/produit/rode-videomic-proplus/sku-4066000",
+        "host": "mpb.com",
+        "age": "today",
+        "stock": "Exemplaire 4066000 · excellent selon MPB, batterie LB-1 et garantie de 12 mois indiquées. Emballage d’origine absent. Câble non précisé.",
+        "direct": true
+      },
+      "maSource": {
+        "url": "https://kamerty.ma/produit/rode-videomic-pro-2/?wmc-currency=MAD",
+        "host": "kamerty.ma",
+        "age": "today",
+        "stock": "Kamerty · 4 en stock à l’indexation, référence neuve."
+      },
+      "seen": "2026-12-28",
+      "validUntil": "2026-12-30",
+      "state": "À étudier",
+      "note": "Version Pro+ avec batterie LB-1, différente du Pro Rycote. Le prix sur commande à 3 599 DH limite le calcul. Une remise en stock à meilleur prix peut annuler le gain. Pas de transaction marocaine d’occasion vérifiée. Hypothèse de 75 % du prix neuf le plus bas, arrondie au dirham inférieur, puis décote habituelle. Vérifier bonnette, câble, batterie et photos de cet exemplaire.",
+      "checks": [
+        {
+          "label": "Prix Ezone sur commande · 3 599 DH",
+          "url": "https://ezone.ma/produit/rode-videomic-pro-prix-maroc"
+        },
+        {
+          "label": "DHL Standard vers la France · 10,95 €",
+          "url": "https://help.mpb.com/en/articles/852099-eu-delivery-options-and-shipping-information"
+        }
+      ],
+      "frMarket": {
+        "value": 136,
+        "url": "https://www.mpb.com/fr-fr/produit/rode-videomic-proplus/sku-3979224",
+        "seen": "2026-12-28",
+        "note": "Autre exemplaire MPB, même état annoncé, accessoires à comparer."
+      },
+      "maLimit": 2699,
+      "caution": "Occasion MA estimée sur le neuf −25 %"
+    },
+    {
+      "id": 93,
+      "model": "RØDE VideoMic Pro+",
+      "name": "RØDE VideoMic Pro+ · n° 4079444",
+      "category": "Microphones",
+      "condition": "Seconde main",
+      "fr": 159,
+      "ma": 3799,
+      "shipping": 10.95,
+      "delivery": true,
+      "buyerFee": 0,
+      "frSource": {
+        "url": "https://www.mpb.com/fr-fr/produit/rode-videomic-proplus/sku-4079444",
+        "host": "mpb.com",
+        "age": "today",
+        "stock": "Exemplaire 4079444 · excellent selon MPB, batterie LB-1 et garantie de 12 mois indiquées. Emballage d’origine absent. Câble non précisé.",
+        "direct": true
+      },
+      "maSource": {
+        "url": "https://kamerty.ma/produit/rode-videomic-pro-2/?wmc-currency=MAD",
+        "host": "kamerty.ma",
+        "age": "today",
+        "stock": "Kamerty · 4 en stock à l’indexation, référence neuve."
+      },
+      "seen": "2026-12-28",
+      "validUntil": "2026-12-30",
+      "state": "À étudier",
+      "note": "Version Pro+ avec batterie LB-1, différente du Pro Rycote. Le prix sur commande à 3 599 DH limite le calcul. Une remise en stock à meilleur prix peut annuler le gain. Pas de transaction marocaine d’occasion vérifiée. Hypothèse de 75 % du prix neuf le plus bas, arrondie au dirham inférieur, puis décote habituelle. Vérifier bonnette, câble, batterie et photos de cet exemplaire.",
+      "checks": [
+        {
+          "label": "Prix Ezone sur commande · 3 599 DH",
+          "url": "https://ezone.ma/produit/rode-videomic-pro-prix-maroc"
+        },
+        {
+          "label": "DHL Standard vers la France · 10,95 €",
+          "url": "https://help.mpb.com/en/articles/852099-eu-delivery-options-and-shipping-information"
+        }
+      ],
+      "frMarket": {
+        "value": 136,
+        "url": "https://www.mpb.com/fr-fr/produit/rode-videomic-proplus/sku-3979224",
+        "seen": "2026-12-28",
+        "note": "Autre exemplaire MPB, même état annoncé, accessoires à comparer."
+      },
+      "maLimit": 2699,
+      "caution": "Occasion MA estimée sur le neuf −25 %"
+    },
+    {
+      "id": 94,
+      "model": "RØDE VideoMic Pro+",
+      "name": "RØDE VideoMic Pro+ · n° 4170783",
+      "category": "Microphones",
+      "condition": "Seconde main",
+      "fr": 159,
+      "ma": 3799,
+      "shipping": 10.95,
+      "delivery": true,
+      "buyerFee": 0,
+      "frSource": {
+        "url": "https://www.mpb.com/fr-fr/produit/rode-videomic-proplus/sku-4170783",
+        "host": "mpb.com",
+        "age": "today",
+        "stock": "Exemplaire 4170783 · excellent selon MPB, batterie LB-1 et garantie de 12 mois indiquées. Emballage d’origine inclus. Câble non précisé.",
+        "direct": true
+      },
+      "maSource": {
+        "url": "https://kamerty.ma/produit/rode-videomic-pro-2/?wmc-currency=MAD",
+        "host": "kamerty.ma",
+        "age": "today",
+        "stock": "Kamerty · 4 en stock à l’indexation, référence neuve."
+      },
+      "seen": "2026-12-28",
+      "validUntil": "2026-12-30",
+      "state": "À étudier",
+      "note": "Version Pro+ avec batterie LB-1, différente du Pro Rycote. Le prix sur commande à 3 599 DH limite le calcul. Une remise en stock à meilleur prix peut annuler le gain. Pas de transaction marocaine d’occasion vérifiée. Hypothèse de 75 % du prix neuf le plus bas, arrondie au dirham inférieur, puis décote habituelle. Vérifier bonnette, câble, batterie et photos de cet exemplaire.",
+      "checks": [
+        {
+          "label": "Prix Ezone sur commande · 3 599 DH",
+          "url": "https://ezone.ma/produit/rode-videomic-pro-prix-maroc"
+        },
+        {
+          "label": "DHL Standard vers la France · 10,95 €",
+          "url": "https://help.mpb.com/en/articles/852099-eu-delivery-options-and-shipping-information"
+        }
+      ],
+      "frMarket": {
+        "value": 136,
+        "url": "https://www.mpb.com/fr-fr/produit/rode-videomic-proplus/sku-3979224",
+        "seen": "2026-12-28",
+        "note": "Autre exemplaire MPB, même état annoncé, accessoires à comparer."
+      },
+      "maLimit": 2699,
+      "caution": "Occasion MA estimée sur le neuf −25 %"
+    },
+    {
+      "id": 95,
+      "model": "RØDE VideoMic Pro+",
+      "name": "RØDE VideoMic Pro+ · n° 4181589",
+      "category": "Microphones",
+      "condition": "Seconde main",
+      "fr": 159,
+      "ma": 3799,
+      "shipping": 10.95,
+      "delivery": true,
+      "buyerFee": 0,
+      "frSource": {
+        "url": "https://www.mpb.com/fr-fr/produit/rode-videomic-proplus/sku-4181589",
+        "host": "mpb.com",
+        "age": "today",
+        "stock": "Exemplaire 4181589 · excellent selon MPB, batterie LB-1 et garantie de 12 mois indiquées. Emballage d’origine absent. Mini câble TRS 3,5 mm inclus.",
+        "direct": true
+      },
+      "maSource": {
+        "url": "https://kamerty.ma/produit/rode-videomic-pro-2/?wmc-currency=MAD",
+        "host": "kamerty.ma",
+        "age": "today",
+        "stock": "Kamerty · 4 en stock à l’indexation, référence neuve."
+      },
+      "seen": "2026-12-28",
+      "validUntil": "2026-12-30",
+      "state": "À étudier",
+      "note": "Version Pro+ avec batterie LB-1, différente du Pro Rycote. Le prix sur commande à 3 599 DH limite le calcul. Une remise en stock à meilleur prix peut annuler le gain. Pas de transaction marocaine d’occasion vérifiée. Hypothèse de 75 % du prix neuf le plus bas, arrondie au dirham inférieur, puis décote habituelle. Vérifier bonnette, câble, batterie et photos de cet exemplaire.",
+      "checks": [
+        {
+          "label": "Prix Ezone sur commande · 3 599 DH",
+          "url": "https://ezone.ma/produit/rode-videomic-pro-prix-maroc"
+        },
+        {
+          "label": "DHL Standard vers la France · 10,95 €",
+          "url": "https://help.mpb.com/en/articles/852099-eu-delivery-options-and-shipping-information"
+        }
+      ],
+      "frMarket": {
+        "value": 136,
+        "url": "https://www.mpb.com/fr-fr/produit/rode-videomic-proplus/sku-3979224",
+        "seen": "2026-12-28",
+        "note": "Autre exemplaire MPB, même état annoncé, accessoires à comparer."
+      },
+      "maLimit": 2699,
+      "caution": "Occasion MA estimée sur le neuf −25 %"
+    },
+    {
+      "id": 96,
+      "model": "RØDE VideoMic Pro+",
+      "name": "RØDE VideoMic Pro+ · n° 4186280",
+      "category": "Microphones",
+      "condition": "Seconde main",
+      "fr": 159,
+      "ma": 3799,
+      "shipping": 10.95,
+      "delivery": true,
+      "buyerFee": 0,
+      "frSource": {
+        "url": "https://www.mpb.com/fr-fr/produit/rode-videomic-proplus/sku-4186280",
+        "host": "mpb.com",
+        "age": "today",
+        "stock": "Exemplaire 4186280 · excellent selon MPB, batterie LB-1 et garantie de 12 mois indiquées. Emballage d’origine absent. Mini câble TRS 3,5 mm inclus.",
+        "direct": true
+      },
+      "maSource": {
+        "url": "https://kamerty.ma/produit/rode-videomic-pro-2/?wmc-currency=MAD",
+        "host": "kamerty.ma",
+        "age": "today",
+        "stock": "Kamerty · 4 en stock à l’indexation, référence neuve."
+      },
+      "seen": "2026-12-28",
+      "validUntil": "2026-12-30",
+      "state": "À étudier",
+      "note": "Version Pro+ avec batterie LB-1, différente du Pro Rycote. Le prix sur commande à 3 599 DH limite le calcul. Une remise en stock à meilleur prix peut annuler le gain. Pas de transaction marocaine d’occasion vérifiée. Hypothèse de 75 % du prix neuf le plus bas, arrondie au dirham inférieur, puis décote habituelle. Vérifier bonnette, câble, batterie et photos de cet exemplaire.",
+      "checks": [
+        {
+          "label": "Prix Ezone sur commande · 3 599 DH",
+          "url": "https://ezone.ma/produit/rode-videomic-pro-prix-maroc"
+        },
+        {
+          "label": "DHL Standard vers la France · 10,95 €",
+          "url": "https://help.mpb.com/en/articles/852099-eu-delivery-options-and-shipping-information"
+        }
+      ],
+      "frMarket": {
+        "value": 136,
+        "url": "https://www.mpb.com/fr-fr/produit/rode-videomic-proplus/sku-3979224",
+        "seen": "2026-12-28",
+        "note": "Autre exemplaire MPB, même état annoncé, accessoires à comparer."
+      },
+      "maLimit": 2699,
+      "caution": "Occasion MA estimée sur le neuf −25 %"
+    },
+    {
+      "id": 97,
+      "model": "AlphaTheta DDJ-FLX2",
+      "name": "AlphaTheta DDJ-FLX2 · pack casque",
+      "category": "DJ et studio",
+      "condition": "Neuf annoncé",
+      "fr": 188,
+      "ma": 2999,
+      "shipping": 0,
+      "delivery": true,
+      "buyerFee": 0,
+      "frSource": {
+        "url": "https://www.sonovente.com/pioneer-pack-ddj-flx2-casque-p122990.html",
+        "host": "sonovente.com",
+        "age": "2 days ago",
+        "stock": "En stock au dernier relevé. Livraison standard annoncée offerte à confirmer au panier.",
+        "direct": true
+      },
+      "maSource": {
+        "url": "https://www.marrakechventes.com/product-page/alphatheta-pioneer-dj-ddj-flx2",
+        "host": "marrakechventes.com",
+        "age": "today",
+        "stock": "Marrakech Ventes · ajout au panier proposé. Disponibilité à confirmer."
+      },
+      "seen": "2026-12-28",
+      "validUntil": "2026-12-31",
+      "state": "À étudier",
+      "note": "Contrôleur DJ compact. Le casque du pack SonoVente ne donne aucun supplément au calcul. Confirmer la livraison, le câble USB-C, les logiciels et la présence du contrôleur. Autre tarif marocain sur commande à 3 500 DH.",
+      "checks": [
+        {
+          "label": "AVprofessional · autre tarif sur commande",
+          "url": "https://avprofessional-store.ma/product/pioneer-dj-ddj-flx2/"
+        }
+      ],
+      "frMarket": {
+        "value": 188,
+        "url": "https://www.stars-music.fr/alphatheta-ddj-flx2_216296.html",
+        "seen": "2026-12-28",
+        "note": "Même contrôleur. Une offre inclut un casque valorisé à 0 €."
+      },
+      "caution": "Stock marocain à confirmer"
+    },
+    {
+      "id": 98,
+      "model": "AlphaTheta DDJ-FLX2",
+      "name": "AlphaTheta DDJ-FLX2 · contrôleur",
+      "category": "DJ et studio",
+      "condition": "Neuf annoncé",
+      "fr": 188,
+      "ma": 2999,
+      "shipping": 0,
+      "delivery": true,
+      "buyerFee": 0,
+      "frSource": {
+        "url": "https://www.stars-music.fr/alphatheta-ddj-flx2_216296.html",
+        "host": "stars-music.fr",
+        "age": "today",
+        "stock": "En stock au dernier relevé. Livraison standard annoncée offerte à confirmer au panier.",
+        "direct": true
+      },
+      "maSource": {
+        "url": "https://www.marrakechventes.com/product-page/alphatheta-pioneer-dj-ddj-flx2",
+        "host": "marrakechventes.com",
+        "age": "today",
+        "stock": "Marrakech Ventes · ajout au panier proposé. Disponibilité à confirmer."
+      },
+      "seen": "2026-12-28",
+      "validUntil": "2026-12-31",
+      "state": "À étudier",
+      "note": "Contrôleur DJ compact. Le casque du pack SonoVente ne donne aucun supplément au calcul. Confirmer la livraison, le câble USB-C, les logiciels et la présence du contrôleur. Autre tarif marocain sur commande à 3 500 DH.",
+      "checks": [
+        {
+          "label": "AVprofessional · autre tarif sur commande",
+          "url": "https://avprofessional-store.ma/product/pioneer-dj-ddj-flx2/"
+        }
+      ],
+      "frMarket": {
+        "value": 188,
+        "url": "https://www.sonovente.com/pioneer-pack-ddj-flx2-casque-p122990.html",
+        "seen": "2026-12-28",
+        "note": "Même contrôleur. Une offre inclut un casque valorisé à 0 €."
+      },
+      "caution": "Stock marocain à confirmer"
+    },
+    {
+      "id": 99,
+      "model": "Focusrite Scarlett Solo Studio 4e gén.",
+      "name": "Focusrite Scarlett Solo Studio 4e gén.",
+      "category": "DJ et studio",
+      "condition": "Neuf annoncé",
+      "fr": 215,
+      "ma": 3470,
+      "shipping": 0,
+      "delivery": true,
+      "buyerFee": 0,
+      "frSource": {
+        "url": "https://woodbrass.com/products/focusrite-scarlett-solo-studio-4th-gen-380552",
+        "host": "woodbrass.com",
+        "age": "today",
+        "stock": "En stock au dernier relevé. Livraison standard annoncée offerte à confirmer au panier.",
+        "direct": true
+      },
+      "maSource": {
+        "url": "https://multinfo.ma/produit/univer-musical/studios/focusrite-scarlett-solo-studio-v4/",
+        "host": "multinfo.ma",
+        "age": "yesterday",
+        "stock": "Multinfo · en stock au relevé."
+      },
+      "seen": "2026-12-28",
+      "validUntil": "2026-12-31",
+      "state": "À étudier",
+      "note": "Kit Studio complet avec interface Solo, microphone et casque. Ne pas comparer avec la carte Solo vendue seule. Contrôler la quatrième génération et les licences transférables.",
+      "checks": [
+        {
+          "label": "Second tarif du pack chez Rock.ma",
+          "url": "https://rock.ma/12777-focusrite-scarlett-solo-studio-v4.html"
+        },
+        {
+          "label": "Woodbrass · relais offert dès 69 € en métropole",
+          "url": "https://woodbrass.com/policies/shipping-policy"
+        }
+      ],
+      "frMarket": {
+        "value": 215,
+        "url": "https://www.sonovente.com/focusrite-scarlett-solo-studio-pack-g4-p90863.html",
+        "seen": "2026-12-28",
+        "note": "Prix public comparable avant décote, sans promesse de reprise."
+      }
+    },
+    {
+      "id": 100,
+      "model": "Focusrite Scarlett Solo Studio 4e gén.",
+      "name": "Focusrite Scarlett Solo Studio 4e gén.",
+      "category": "DJ et studio",
+      "condition": "Neuf annoncé",
+      "fr": 215,
+      "ma": 3470,
+      "shipping": 0,
+      "delivery": true,
+      "buyerFee": 0,
+      "frSource": {
+        "url": "https://www.sonovente.com/focusrite-scarlett-solo-studio-pack-g4-p90863.html",
+        "host": "sonovente.com",
+        "age": "3 days ago",
+        "stock": "En stock au dernier relevé. Livraison standard annoncée offerte à confirmer au panier.",
+        "direct": true
+      },
+      "maSource": {
+        "url": "https://multinfo.ma/produit/univer-musical/studios/focusrite-scarlett-solo-studio-v4/",
+        "host": "multinfo.ma",
+        "age": "yesterday",
+        "stock": "Multinfo · en stock au relevé."
+      },
+      "seen": "2026-12-28",
+      "validUntil": "2026-12-31",
+      "state": "À étudier",
+      "note": "Kit Studio complet avec interface Solo, microphone et casque. Ne pas comparer avec la carte Solo vendue seule. Contrôler la quatrième génération et les licences transférables.",
+      "checks": [
+        {
+          "label": "Second tarif du pack chez Rock.ma",
+          "url": "https://rock.ma/12777-focusrite-scarlett-solo-studio-v4.html"
+        }
+      ],
+      "frMarket": {
+        "value": 215,
+        "url": "https://woodbrass.com/products/focusrite-scarlett-solo-studio-4th-gen-380552",
+        "seen": "2026-12-28",
+        "note": "Prix public comparable avant décote, sans promesse de reprise."
+      }
+    },
+    {
+      "id": 101,
+      "model": "Focusrite Scarlett Solo Studio 4e gén.",
+      "name": "Focusrite Scarlett Solo Studio 4e gén.",
+      "category": "DJ et studio",
+      "condition": "Neuf annoncé",
+      "fr": 219,
+      "ma": 3470,
+      "shipping": 0,
+      "delivery": true,
+      "buyerFee": 0,
+      "frSource": {
+        "url": "https://www.stars-music.fr/focusrite-scarlett-solo-g4-studio_200864.html",
+        "host": "stars-music.fr",
+        "age": "3 weeks ago",
+        "stock": "En stock au dernier relevé. Livraison standard annoncée offerte à confirmer au panier.",
+        "direct": true
+      },
+      "maSource": {
+        "url": "https://multinfo.ma/produit/univer-musical/studios/focusrite-scarlett-solo-studio-v4/",
+        "host": "multinfo.ma",
+        "age": "yesterday",
+        "stock": "Multinfo · en stock au relevé."
+      },
+      "seen": "2026-12-28",
+      "validUntil": "2026-12-29",
+      "state": "À étudier",
+      "note": "Kit Studio complet avec interface Solo, microphone et casque. Ne pas comparer avec la carte Solo vendue seule. Contrôler la quatrième génération et les licences transférables.",
+      "checks": [
+        {
+          "label": "Second tarif du pack chez Rock.ma",
+          "url": "https://rock.ma/12777-focusrite-scarlett-solo-studio-v4.html"
+        }
+      ],
+      "frMarket": {
+        "value": 215,
+        "url": "https://woodbrass.com/products/focusrite-scarlett-solo-studio-4th-gen-380552",
+        "seen": "2026-12-28",
+        "note": "Prix public comparable avant décote, sans promesse de reprise."
+      },
+      "caution": "Prix indexé il y a 3 sem. · revalider"
+    },
+    {
+      "id": 102,
+      "model": "Focusrite Scarlett 2i2 4e gén.",
+      "name": "Focusrite Scarlett 2i2 4e gén.",
+      "category": "DJ et studio",
+      "condition": "Neuf annoncé",
+      "fr": 169,
+      "ma": 2790,
+      "shipping": 0,
+      "delivery": true,
+      "buyerFee": 0,
+      "frSource": {
+        "url": "https://www.sonovente.com/focusrite-scarlett-2i2-g4-p90861.html",
+        "host": "sonovente.com",
+        "age": "3 days ago",
+        "stock": "En stock au dernier relevé. Livraison standard annoncée offerte à confirmer au panier.",
+        "direct": true
+      },
+      "maSource": {
+        "url": "https://rock.ma/12776-focusrite-scarlett-2i2-v4.html",
+        "host": "rock.ma",
+        "age": "last week",
+        "stock": "Rock.ma · en stock au relevé."
+      },
+      "seen": "2026-12-28",
+      "validUntil": "2026-12-31",
+      "state": "À étudier",
+      "note": "Interface USB à deux entrées, sans le pack Studio ni le casque. Le calcul tient compte du tarif inférieur de 2 700 DH sur commande. Vérifier les licences et les deux entrées.",
+      "checks": [
+        {
+          "label": "2 700 DH sur commande chez AVprofessional",
+          "url": "https://avprofessional-store.ma/product/focusrite-scarlett-2i2-4th-gen-usb-c/"
+        }
+      ],
+      "frMarket": {
+        "value": 169,
+        "url": "https://woodbrass.com/products/focusrite-scarlett-2i2-4th-gen-380550",
+        "seen": "2026-12-28",
+        "note": "Prix public comparable avant décote, sans promesse de reprise."
+      },
+      "maLimit": 2700,
+      "caution": "Marge faible"
+    },
+    {
+      "id": 103,
+      "model": "Focusrite Scarlett 2i2 4e gén.",
+      "name": "Focusrite Scarlett 2i2 4e gén.",
+      "category": "DJ et studio",
+      "condition": "Neuf annoncé",
+      "fr": 169,
+      "ma": 2790,
+      "shipping": 0,
+      "delivery": true,
+      "buyerFee": 0,
+      "frSource": {
+        "url": "https://woodbrass.com/products/focusrite-scarlett-2i2-4th-gen-380550",
+        "host": "woodbrass.com",
+        "age": "4 days ago",
+        "stock": "En stock au dernier relevé. Livraison standard annoncée offerte à confirmer au panier.",
+        "direct": true
+      },
+      "maSource": {
+        "url": "https://rock.ma/12776-focusrite-scarlett-2i2-v4.html",
+        "host": "rock.ma",
+        "age": "last week",
+        "stock": "Rock.ma · en stock au relevé."
+      },
+      "seen": "2026-12-28",
+      "validUntil": "2026-12-31",
+      "state": "À étudier",
+      "note": "Interface USB à deux entrées, sans le pack Studio ni le casque. Le calcul tient compte du tarif inférieur de 2 700 DH sur commande. Vérifier les licences et les deux entrées.",
+      "checks": [
+        {
+          "label": "2 700 DH sur commande chez AVprofessional",
+          "url": "https://avprofessional-store.ma/product/focusrite-scarlett-2i2-4th-gen-usb-c/"
+        },
+        {
+          "label": "Woodbrass · relais offert dès 69 € en métropole",
+          "url": "https://woodbrass.com/policies/shipping-policy"
+        }
+      ],
+      "frMarket": {
+        "value": 169,
+        "url": "https://www.sonovente.com/focusrite-scarlett-2i2-g4-p90861.html",
+        "seen": "2026-12-28",
+        "note": "Prix public comparable avant décote, sans promesse de reprise."
+      },
+      "maLimit": 2700,
+      "caution": "Marge faible"
     }
   ],
   "avantages": []

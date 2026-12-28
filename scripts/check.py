@@ -75,3 +75,13 @@ for group in [offers, feed["avantages"]]:
         valid_url(item["source"])
         assert item["prix"] and item["nom"] and item["categorie"]
 print("Données valides", len(data["products"]), "produits initiaux et", len(offers), "offres initiales.")
+for p in feed['products']:
+    if 'model' in p:
+        assert p['model'].strip() and p['condition'] in ('Neuf annoncé', 'Seconde main')
+    if 'frLimit' in p:
+        assert 0 < p['frLimit'] <= p['frMarket']['value']
+    if p.get('frSource',{}).get('direct'):
+        path = urlparse(p['frSource']['url']).path
+        assert path.strip('/') and not re.search(r'/(?:ck|cl|search|recherche|catalogue)(?:/|$)',path,re.I)
+        if p['frSource']['host']=='mpb.com':
+            assert re.search(r'/sku-[0-9]+/?$',path)
