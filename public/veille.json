@@ -494,9 +494,9 @@
       "condition": "Seconde main",
       "state": "À étudier",
       "batch": "lyon-3",
-      "seen": "2026-12-28",
+      "seen": "2026-12-30",
       "listed": "2026-12-25",
-      "validUntil": "2026-12-30",
+      "validUntil": "2026-12-31",
       "fr": 70,
       "city": "Tramoyes",
       "delivery": false,
@@ -506,16 +506,16 @@
         "url": "https://www.leboncoin.fr/ad/consoles/3335168293",
         "host": "leboncoin.fr",
         "age": "today",
-        "stock": "Bon état annoncé · retrait uniquement · profil affiché 5/5 sur un seul avis",
+        "stock": "Fiche individuelle accessible le 30/12 : bon état annoncé, remise en main propre, 71,99 € transaction incluse, profil 5/5 sur un avis.",
         "direct": true
       },
       "caution": "Vérifier les 3 disques sur place",
-      "note": "Photo avec une console, une manette et trois boîtes. Le texte ne détaille ni les jeux ni les câbles. Vérifie que le prix couvre les disques de GTA V, Modern Warfare et WWII. Ne paie rien avant un essai du lecteur, du HDMI et de la manette. N’attribue aucune valeur à un compte ou à un code.",
+      "note": "Photo avec une console, une manette et trois boîtes. Le texte ne détaille ni les jeux ni les câbles. Vérifie que le prix couvre les disques de GTA V, Modern Warfare et WWII. Ne paie rien avant un essai du lecteur, du HDMI et de la manette. N’attribue aucune valeur à un compte ou à un code. Recontrôle le 30/12 : prix 70 € inchangé. Valeur France revue à la baisse : 124 € en séparant console et jeux, 105,40 € après décote. Les jeux et le stockage restent à confirmer. Le gain après frais standard est avant trajet, cotisations et éventuels frais additionnels des ventes séparées.",
       "frMarket": {
-        "value": 128,
-        "url": "https://www.leboncoin.fr/ck/consoles/ps4-fat/p-6",
-        "seen": "2026-12-28",
-        "note": "Hypothèse de ventes séparées avant décote. PS4 standard avec manette à 100 €, GTA V à 10 €, Modern Warfare à 10 € et WWII à 8 €. La vente du lot en une fois peut rapporter moins. Sans les jeux, une revente à 85 € ne laisserait que 3,01 € avant trajet. Vérifie la capacité et les câbles."
+        "value": 124,
+        "url": "https://games-land.fr/jeux-video-occasion/290-console-playstation-4-500-go-une-manette-occasion.html",
+        "seen": "2026-12-30",
+        "note": "PS4 Fat 500 Go avec DualShock 4 : 99 € en stock chez Games Land (garantie 6 mois). Hypothèses séparées pour GTA V 10 €, Modern Warfare 7 € et WWII 8 € arrondis prudemment selon annonces comparables. Total 124 € avant décote, sous réserve que la capacité, les trois disques et la manette soient bien inclus et fonctionnels. Prix affichés, pas de prix de ventes conclues. Vérifier les frais supplémentaires si ventes séparées."
       },
       "ma": 1600,
       "maSource": {
@@ -540,6 +540,22 @@
         {
           "label": "Frais de transaction selon le mode de remise",
           "url": "https://assistance.leboncoin.info/hc/fr/articles/360000036020-Acheteur-combien-co%C3%BBte-la-Transaction-s%C3%A9curis%C3%A9e"
+        },
+        {
+          "label": "Référence France du 30/12 : PS4 Fat 500 Go complète, 99 €",
+          "url": "https://games-land.fr/jeux-video-occasion/290-console-playstation-4-500-go-une-manette-occasion.html"
+        },
+        {
+          "label": "GTA V à 10 €",
+          "url": "https://www.leboncoin.fr/ck/jeux_video/gta-5-ps4"
+        },
+        {
+          "label": "Modern Warfare à 7 €",
+          "url": "https://www.leboncoin.fr/ck/jeux_video/call-of-duty-modern-warfare-ps4"
+        },
+        {
+          "label": "WWII à 8,69 €",
+          "url": "https://www.leboncoin.fr/ck/jeux_video/call-of-duty-ps4/p-8"
         }
       ],
       "maLimit": 1400,
@@ -555,23 +571,23 @@
       "condition": "Seconde main",
       "state": "À étudier",
       "batch": "lyon-3",
-      "seen": "2026-12-28",
+      "seen": "2026-12-30",
       "listed": "2026-12-22",
-      "validUntil": "2026-12-30",
-      "fr": 65,
+      "validUntil": "2026-12-31",
+      "fr": 81,
       "city": "Villeurbanne",
       "delivery": true,
       "shipping": 6.49,
-      "buyerFee": 3.95,
+      "buyerFee": 4.75,
       "frSource": {
         "url": "https://www.leboncoin.fr/ad/consoles/3333946446",
         "host": "leboncoin.fr",
         "age": "today",
-        "stock": "Très bon état annoncé · retrait ou expédition · aucune note visible",
+        "stock": "Fiche individuelle accessible : tarif remonté à 81 €, retrait proposé ou livraison dès 6,49 € (total livré affiché 92,24 €).",
         "direct": true
       },
-      "caution": "Confirmer la capacité et le lecteur",
-      "note": "Console, manette et casque bleu visibles. Les câbles HDMI et secteur sont annoncés. L’année 2018 indiquée et le boîtier de première génération méritent une vérification du numéro CUH et de la capacité. Préfère un essai sur place avant paiement.",
+      "caution": "Hausse du prix · objectif France non atteint",
+      "note": "Console, manette et casque bleu visibles. Les câbles HDMI et secteur sont annoncés. L’année 2018 indiquée et le boîtier de première génération méritent une vérification du numéro CUH et de la capacité. Préfère un essai sur place avant paiement. Recontrôle le 30/12 : prix 81 € au lieu de 65 €, total livré 92,24 €, retrait estimé à 82,99 € frais compris. La cible France n’est plus atteinte. Estimation de revente non recontrôlée, date d'origine conservée.",
       "frMarket": {
         "value": 110,
         "url": "https://www.leboncoin.fr/ck/consoles/ps4-fat/p-6",
@@ -2014,6 +2030,68 @@
         {
           "label": "Autre source MA : noir en rupture",
           "url": "https://nextlevelpc.ma/microphones-sans-fil/94151-rode-wireless-micro-usb-c.html"
+        }
+      ]
+    },
+    {
+      "id": 105,
+      "model": "Sony PlayStation 4",
+      "name": "PS4 Fat · exemplaire avec capots à 50 €",
+      "category": "Jeux",
+      "condition": "Seconde main",
+      "state": "À étudier",
+      "batch": "lyon-4",
+      "seen": "2026-12-30",
+      "listed": "2026-12-27",
+      "validUntil": "2026-12-31",
+      "fr": 50,
+      "city": "Irigny",
+      "delivery": false,
+      "shipping": 0,
+      "buyerFee": 0,
+      "pickup": "Irigny",
+      "distanceKm": 10,
+      "pickupFee": 1.99,
+      "frSource": {
+        "url": "https://www.leboncoin.fr/ad/consoles/3330804828",
+        "host": "leboncoin.fr",
+        "age": "today",
+        "stock": "Fiche individuelle active, 51,99 € transaction incluse, prix 50 € pour la console avec capots, retrait uniquement. Aucune note visible.",
+        "direct": true
+      },
+      "caution": "Uniquement console avec capots · confirmer capacité, manette et essai",
+      "note": "La même annonce présente deux consoles ; photo contrôlée : l’une sans capots (écartée), l’autre avec capots. Ne retenir que cette dernière à 50 €, pas le lot à 70 €. Le vendeur mentionne une seule DualShock 4 en état moyen et des câbles : confirmer qu'ils sont compris avec cet exemplaire. Capacité et état réel non vérifiés, profil récent sans note visible. Tester HDMI, lecteur, ventilateur, USB, manette, connexion PSN et réinitialisation. Scénario de marge valable seulement si 500 Go ou plus, manette d’origine fonctionnelle et câbles inclus. Trajet et cotisations non chiffrés.",
+      "frMarket": {
+        "value": 99,
+        "url": "https://games-land.fr/jeux-video-occasion/290-console-playstation-4-500-go-une-manette-occasion.html",
+        "seen": "2026-12-30",
+        "note": "PS4 Fat 500 Go complète, fonctionnelle, avec manette d’origine et câbles, proposée par Games Land à 99 €, garantie 6 mois. Prix demandé chez un professionnel, pas une vente conclue ; décote France de 15 % appliquée pour la revente entre particuliers. Comparable conditionnel à la confirmation du stockage et de la manette fonctionnelle."
+      },
+      "ma": 1600,
+      "maLimit": 1400,
+      "maSource": {
+        "url": "https://damjitech.com/fr/modele/playstation-4",
+        "host": "damjitech.com",
+        "age": "yesterday",
+        "stock": "Médiane de 14 annonces du 27/12, 1 600 DH ; offres 500 Go dès 1 400 DH, pas de stock confirmé ni de vente conclue."
+      },
+      "resale": null,
+      "checks": [
+        {
+          "label": "Cash Web : PS4 Fat 500 Go avec manette 100 €",
+          "url": "https://cash-web.fr/categorie/201-ps4"
+        },
+        {
+          "label": "Annonce PS4 500 Go marquée vendue, montant négocié inconnu",
+          "url": "https://www.leboncoin.fr/c/consoles/console_model%3Aps4/p-3"
+        },
+        {
+          "label": "Transaction sécurisée · frais retrait plafonnés à 1,99 €",
+          "url": "https://assistance.leboncoin.info/hc/fr/articles/360000036020-Acheteur-combien-co%C3%BBte-la-Transaction-s%C3%A9curis%C3%A9e"
+        },
+        {
+          "label": "Irigny à 10 km du centre de Lyon (commune)",
+          "url": "https://www.irigny.fr/Son-environnement-/120/"
         }
       ]
     }
