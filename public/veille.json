@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-30",
+  "checked": "2027-01-02",
   "products": [
     {
       "id": 9,
@@ -2107,7 +2107,7 @@
       "eligibilite": "Étudiant majeur en établissement supérieur agréé",
       "conditions": "Premier mois offert aux nouveaux abonnés éligibles, puis 7,07 €/mois. Vérification du statut périodique ; bascule au tarif personnel si non éligible.",
       "probleme_connu": "Bascule automatique en formule classique si non éligible.",
-      "date_controle": "2026-12-30",
+      "date_controle": "2027-01-02",
       "source": "https://www.spotify.com/fr/student/"
     },
     {
@@ -2120,7 +2120,7 @@
       "eligibilite": "Étudiant d’établissement supérieur éligible",
       "conditions": "Premier mois gratuit pour les nouveaux abonnés éligibles, puis 6,99 €/mois ; vérification périodique.",
       "probleme_connu": "",
-      "date_controle": "2026-12-30",
+      "date_controle": "2027-01-02",
       "source": "https://www.apple.com/fr/apple-music/"
     },
     {
